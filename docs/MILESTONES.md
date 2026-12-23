@@ -77,7 +77,7 @@ Still uncertain, and worded carefully in the lessons:
 - Official documents disagree on the order of Toneplay pads 5 to 8 (lesson 10.6) and on what DEPTH and BEAT control (lessons 11.2 and 11.3). Learners are told to follow the screen.
 - The DJUCED documents do not spell out how to add single tracks to a playlist (lesson 2.6), or what turning the jog wheel does without SHIFT while a track is paused (lessons 5.3 and 11.5).
 
-## Milestone 3, part 3: pictures and follow-along exercises (awaiting approval)
+## Milestone 3, part 3: pictures and follow-along exercises (approved 2026-12-23)
 
 Asked for at review: the lessons were text only. Built, for all 79 lessons:
 
@@ -101,7 +101,7 @@ Limits:
 - The DJUCED drawing is simplified, so positions can differ from the real window.
 - Wireless headphones delay the sound. The timing exercises say so.
 
-## Milestone 3, part 4: four course tracks and mixing examples (awaiting approval)
+## Milestone 3, part 4: four course tracks and mixing examples (approved 2026-12-23)
 
 Asked for at review: decide on four tracks, load them, and use them for audio examples in every topic.
 
