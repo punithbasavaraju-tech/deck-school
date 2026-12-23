@@ -131,3 +131,20 @@ Decisions:
 - **Content lives in `src/content/controlGuide.ts`**, checked on 2026-12-23 against the Hercules MK2 manual and the DJUCED MK2 mapping.
 
 Uncertain, and said so in the guide: the two documents name the effect knobs differently, and disagree on the order of Toneplay pads 5 to 8. The guide has not been tried beside a real controller.
+
+## Milestone 5: your own tracks (awaiting approval)
+
+- **Four slots that start with the course tracks.** Each can be replaced with a song from the device, emptied, or given its course track back.
+- **A fifth track is refused** before anything is read or saved. Storage only has places for slots 1 to 4.
+- **Every track plays in the library**, with its shape drawn as the slider to move through it.
+- **Name, BPM and energy are the learner's own**, and labelled so. BPM can be tapped along to the music.
+- **"Pick two to mix"** says what to load and how far to move Deck B's tempo fader.
+
+Decisions:
+
+- **Songs are kept in IndexedDB on the device** (`trackStorage.ts`) and never uploaded. `LibraryProvider` is the only way to change the library.
+- **No automatic BPM or key.** Only the length and the shape of the sound are read from a file.
+- **Lesson examples keep using the course tracks**, because their beats, bars and sections are known exactly.
+- **Files up to 200 MB**, in any format that the browser can play. The shape is not drawn for songs over 15 minutes, to spare phones.
+- **When the browser cannot save**, the change still works until the page closes, and the page says so.
+- **`fake-indexeddb`** is a new test-only dependency.

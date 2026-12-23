@@ -1,0 +1,82 @@
+.player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--color-accent-hover);
+}
+
+.toggle:disabled {
+  background: var(--color-text-soft);
+  cursor: progress;
+}
+
+.sound {
+  position: relative;
+  height: 60px;
+}
+
+.sound svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-text-soft);
+}
+
+.sound rect[data-done] {
+  fill: var(--color-accent);
+}
+
+/* The slider lies over the drawing, so that a tap on the sound moves there. */
+.sound input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sound input::-webkit-slider-thumb {
+  width: 4px;
+  height: 60px;
+  border-radius: 2px;
+  background: var(--color-text);
+  appearance: none;
+}
+
+.sound input::-moz-range-thumb {
+  width: 4px;
+  height: 60px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-text);
+}
+
+.time {
+  grid-column: 2;
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.failed {
+  grid-column: 1 / -1;
+}

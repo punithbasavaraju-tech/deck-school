@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
 import { AppRoutes } from '../../src/app/AppRoutes';
 import { LESSONS } from '../../src/content/modules';
+import { LibraryProvider } from '../../src/features/practice-library/LibraryProvider';
+import { deviceTrackStorage } from '../../src/features/practice-library/trackStorage';
 import { ProgressProvider } from '../../src/features/progress/ProgressProvider';
 import {
   localProgressStorage,
@@ -54,7 +56,9 @@ export function PreviewApp() {
       {view && (
         <MemoryRouter key={index}>
           <ProgressProvider storage={view.storage}>
-            <AppRoutes />
+            <LibraryProvider storage={deviceTrackStorage}>
+              <AppRoutes />
+            </LibraryProvider>
           </ProgressProvider>
         </MemoryRouter>
       )}

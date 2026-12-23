@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { LESSONS } from '../content/modules';
+import { LibraryProvider } from '../features/practice-library/LibraryProvider';
 import { EMPTY_PROGRESS, type UserProgress } from '../features/progress/progress';
 import { ProgressProvider } from '../features/progress/ProgressProvider';
 import { AppRoutes } from './AppRoutes';
@@ -12,7 +13,11 @@ function renderAt(path: string, saved: UserProgress = EMPTY_PROGRESS, canSave = 
   render(
     <MemoryRouter initialEntries={[path]}>
       <ProgressProvider storage={storage}>
-        <AppRoutes />
+        <LibraryProvider
+          storage={{ load: () => Promise.resolve([]), save: () => Promise.resolve() }}
+        >
+          <AppRoutes />
+        </LibraryProvider>
       </ProgressProvider>
     </MemoryRouter>,
   );

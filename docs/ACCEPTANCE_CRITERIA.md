@@ -9,14 +9,14 @@
 - [ ] No bundled copyrighted music.
 
 ## Four-track practice library
-- [ ] Exactly four visible track slots.
-- [ ] User can add a track when fewer than four are present.
-- [ ] Fifth track is blocked with an explanatory message.
-- [ ] User can replace an existing slot.
-- [ ] User can remove a track.
-- [ ] Track metadata and local files persist after refresh.
-- [ ] Audio files remain local; no upload occurs.
-- [ ] Unsupported formats and storage failures are explained.
+- [x] Exactly four visible track slots.
+- [x] User can add a track when fewer than four are present.
+- [x] Fifth track is blocked with an explanatory message.
+- [x] User can replace an existing slot.
+- [x] User can remove a track.
+- [x] Track metadata and local files persist after refresh.
+- [x] Audio files remain local; no upload occurs.
+- [x] Unsupported formats and storage failures are explained.
 
 ## Curriculum
 - [ ] 12 modules appear in the defined order.
@@ -49,7 +49,7 @@
 ## Engineering
 - [ ] TypeScript strict mode.
 - [ ] Lint, typecheck, tests and build pass.
-- [ ] Four-track limit tested at service layer.
+- [x] Four-track limit tested at service layer.
 - [ ] Progress persistence tested.
 - [ ] No secrets or personal audio files in Git.
 - [ ] GitHub Actions workflow runs quality gates.
