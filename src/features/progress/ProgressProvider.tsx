@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
-import { withCurrentLesson } from './progress';
+import { type UserProgress, withCurrentLesson, withLessonComplete } from './progress';
 import { ProgressContext } from './progressContext';
 import type { ProgressStorage } from './progressStorage';
 
@@ -12,9 +12,8 @@ export function ProgressProvider({ storage, children }: Props) {
   const [progress, setProgress] = useState(() => storage.load());
   const [saveFailed, setSaveFailed] = useState(false);
 
-  const openLesson = useCallback(
-    (lessonId: string) => {
-      const next = withCurrentLesson(progress, lessonId);
+  const update = useCallback(
+    (next: UserProgress) => {
       if (next === progress) return;
       setProgress(next);
       setSaveFailed(!storage.save(next));
@@ -23,8 +22,17 @@ export function ProgressProvider({ storage, children }: Props) {
   );
 
   const value = useMemo(
-    () => ({ progress, saveFailed, openLesson }),
-    [progress, saveFailed, openLesson],
+    () => ({
+      progress,
+      saveFailed,
+      openLesson: (lessonId: string) => {
+        update(withCurrentLesson(progress, lessonId));
+      },
+      completeLesson: (lessonId: string) => {
+        update(withLessonComplete(progress, lessonId));
+      },
+    }),
+    [progress, saveFailed, update],
   );
   return <ProgressContext value={value}>{children}</ProgressContext>;
 }

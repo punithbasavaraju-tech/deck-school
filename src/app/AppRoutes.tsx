@@ -1,8 +1,9 @@
 import { Route, Routes } from 'react-router';
 import { AppShell } from '../components/layout/AppShell';
 import { LearningPathPage } from '../features/curriculum/LearningPathPage';
-import { LessonPage } from '../features/curriculum/LessonPage';
+import { LessonPage } from '../features/lesson/LessonPage';
 import { ModulePage } from '../features/curriculum/ModulePage';
+import { GlossaryPage } from '../features/glossary/GlossaryPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { NotFoundPage } from '../features/not-found/NotFoundPage';
 import { UpcomingPage } from '../features/placeholders/UpcomingPage';
@@ -20,7 +21,7 @@ export function AppRoutes() {
         <Route path="controller/:controlId" element={<UpcomingPage {...UPCOMING.controller} />} />
         <Route path="practice-library" element={<UpcomingPage {...UPCOMING.library} />} />
         <Route path="practice" element={<UpcomingPage {...UPCOMING.practice} />} />
-        <Route path="glossary" element={<UpcomingPage {...UPCOMING.glossary} />} />
+        <Route path="glossary" element={<GlossaryPage />} />
         <Route path="settings" element={<UpcomingPage {...UPCOMING.settings} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

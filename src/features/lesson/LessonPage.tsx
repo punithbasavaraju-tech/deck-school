@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
+import { PageHeader } from '../../components/ui/PageHeader';
+import { findLessonContent } from '../../content/lessons';
 import { findLesson, findModule } from '../../content/modules';
 import { NotFoundPage } from '../not-found/NotFoundPage';
-import { UpcomingPage } from '../placeholders/UpcomingPage';
-import { UPCOMING } from '../placeholders/upcoming';
 import { useProgress } from '../progress/progressContext';
-import styles from './ModulePage.module.css';
+import { LessonBody } from './LessonBody';
+import styles from './LessonPage.module.css';
 
-/** Remembers the learner's place. The lesson content itself arrives in Milestone 3. */
 export function LessonPage() {
   const { lessonId } = useParams();
   const { openLesson } = useProgress();
@@ -20,13 +20,26 @@ export function LessonPage() {
   }, [knownLessonId, openLesson]);
 
   if (!lesson || !module) return <NotFoundPage />;
+  const content = findLessonContent(lesson.id);
   return (
     <>
       <p className={styles.position}>
         <Link to={`/learn/${module.id}`}>{module.title}</Link>
         <span>Lesson {lesson.number}</span>
       </p>
-      <UpcomingPage {...UPCOMING.lesson} title={lesson.title} />
+      {content ? (
+        <>
+          <PageHeader title={lesson.title} intro={content.objective} />
+          <LessonBody key={lesson.id} content={content} />
+        </>
+      ) : (
+        <>
+          <PageHeader title={lesson.title} intro="This lesson has not been written yet." />
+          <Link className={`button ${styles.back ?? ''}`} to="/learn">
+            Back to the learning path
+          </Link>
+        </>
+      )}
     </>
   );
 }

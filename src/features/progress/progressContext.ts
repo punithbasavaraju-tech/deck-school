@@ -6,6 +6,7 @@ export interface ProgressContextValue {
   /** True after the browser refused to save, for example in some private windows. */
   saveFailed: boolean;
   openLesson: (lessonId: string) => void;
+  completeLesson: (lessonId: string) => void;
 }
 
 export const ProgressContext = createContext<ProgressContextValue | null>(null);

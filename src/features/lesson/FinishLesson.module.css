@@ -1,0 +1,57 @@
+.form {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.form label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: 10px var(--space-1);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.form label:hover {
+  background: var(--color-panel);
+}
+
+.form input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--color-accent);
+}
+
+.form button {
+  margin-top: var(--space-1);
+}
+
+.complete {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+}
+
+.complete h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.complete h3 svg {
+  color: var(--color-success);
+}
+
+.complete a {
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}

@@ -11,16 +11,6 @@ const maxTracks = String(MAX_PRACTICE_TRACKS);
 
 /** Honest stand-ins for sections that later milestones build. Remove each as it ships. */
 export const UPCOMING = {
-  lesson: {
-    title: 'Lesson',
-    intro: 'Each lesson teaches one skill, then has you practise it.',
-    planned: [
-      'The idea in plain language',
-      'Where to find it on the controller and in DJUCED',
-      'Practice steps, what you should hear and a quick check',
-    ],
-    milestone: 3,
-  },
   controller: {
     title: 'Controller guide',
     intro: 'Look up any control on the Inpulse 300 MK2 and learn when to use it.',
@@ -46,12 +36,6 @@ export const UPCOMING = {
     intro: 'Guided exercises to do in DJUCED, with a checklist you tick off yourself.',
     planned: ['Practical checklists', 'Quizzes you can retry', 'Saved progress'],
     milestone: 6,
-  },
-  glossary: {
-    title: 'Glossary',
-    intro: 'Plain-language meanings for DJ words such as beat, phrase, cue and gain.',
-    planned: ['Every term used in the lessons', 'Search'],
-    milestone: 3,
   },
   settings: {
     title: 'Settings',

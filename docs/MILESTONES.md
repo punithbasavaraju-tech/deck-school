@@ -28,7 +28,7 @@ Decisions:
 
 Combining with the Drums app later: `AppRoutes` does not create its own router, so another React app can mount it beside its own routes. Nothing else has been built for this yet.
 
-## Milestone 2: learning dashboard (awaiting approval)
+## Milestone 2: learning dashboard (approved 2026-12-23)
 
 Built: a dashboard with the lesson to continue, the one after it, overall progress, all 12 modules with their status and the four practice-track slots; a learning path page listing all 79 lessons; a page for each module; and progress saved in the browser.
 
@@ -40,3 +40,22 @@ Decisions:
 - **Module completion is worked out from lessons** and not saved separately, so the two can never disagree. This drops `completedModuleIds` from the architecture document's progress shape.
 - **No time estimates yet.** The curriculum document has none, so they arrive with the lesson content.
 - **Sample learners exist only in the review copy** (`tools/preview`). The release build has no sample progress.
+
+## Milestone 3: lesson experience (awaiting approval)
+
+Built: a reusable seven-step lesson page, retryable multiple-choice questions, self-confirmed completion that saves and leads to the next lesson, all six Module 1 lessons, and a searchable glossary. Modules 2 to 12 are listed as "Coming soon", as agreed: Module 1 sets the style first.
+
+Decisions:
+
+- **Completion depends on the self-check list, not on quiz answers.** Wrong answers can be retried and never block a learner.
+- **Ticks and quiz answers are not saved until a lesson is complete.** Saving partial work belongs to Milestone 6.
+- **Lesson times are estimates** and have not been timed with a learner.
+- **The controller map shows sections, not exact positions.** The official text confirms what each control does and a few positions, but the layout pictures could not be opened from the build environment. Milestone 4 needs them for its diagram.
+
+Checked on 2026-12-23 against the official pages listed in `src/content/sources.ts`:
+
+- On the MK2, moving the tempo fader up slows the track down.
+- "DJUCED Free Edition" is now simply called DJUCED (version 6.9). DJUCED PRO is paid. The Preparation Playlist needs PRO, which matters for lesson 2.6.
+- DJUCED needs a free account to download. The Hercules Windows driver does not support ARM processors.
+- The Hercules video page covers importing music, beatmatching, EQ and filters, stems and scratching. Only lesson 1.3 has a matching video in Module 1.
+- The manual gives no position for the USB port, so the lessons do not state one.

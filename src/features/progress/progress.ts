@@ -32,6 +32,15 @@ export function withCurrentLesson(progress: UserProgress, lessonId: string): Use
   return { ...progress, currentLessonId: lessonId, updatedAt: new Date().toISOString() };
 }
 
+export function withLessonComplete(progress: UserProgress, lessonId: string): UserProgress {
+  if (isLessonComplete(progress, lessonId)) return progress;
+  return {
+    ...progress,
+    completedLessonIds: [...progress.completedLessonIds, lessonId],
+    updatedAt: new Date().toISOString(),
+  };
+}
+
 export function isLessonComplete(progress: UserProgress, lessonId: string): boolean {
   return progress.completedLessonIds.includes(lessonId);
 }

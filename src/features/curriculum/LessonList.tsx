@@ -1,8 +1,16 @@
 import { Circle, CircleCheck } from 'lucide-react';
 import { Link } from 'react-router';
+import { findLessonContent } from '../../content/lessons';
 import type { LessonSummary } from '../../types/learning';
 import { isLessonComplete, type UserProgress } from '../progress/progress';
 import styles from './LessonList.module.css';
+
+function describe(lesson: LessonSummary, progress: UserProgress): string | undefined {
+  if (isLessonComplete(progress, lesson.id)) return 'Done';
+  if (!findLessonContent(lesson.id)) return 'Coming soon';
+  if (lesson.id === progress.currentLessonId) return 'You are here';
+  return undefined;
+}
 
 export function LessonList({
   lessons,
@@ -22,10 +30,7 @@ export function LessonList({
               <Icon aria-hidden="true" size={20} />
               <span className={styles.number}>{lesson.number}</span>
               <span className={styles.title}>{lesson.title}</span>
-              {complete && <span className={styles.done}>Done</span>}
-              {!complete && lesson.id === progress.currentLessonId && (
-                <span className={styles.done}>You are here</span>
-              )}
+              <span className={styles.note}>{describe(lesson, progress)}</span>
             </Link>
           </li>
         );

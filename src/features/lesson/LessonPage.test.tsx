@@ -1,0 +1,112 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it, vi } from 'vitest';
+import { AppRoutes } from '../../app/AppRoutes';
+import { LESSONS } from '../../content/modules';
+import { EMPTY_PROGRESS, type UserProgress } from '../progress/progress';
+import { ProgressProvider } from '../progress/ProgressProvider';
+
+function renderLesson(id: string, saved: UserProgress = EMPTY_PROGRESS) {
+  const save = vi.fn<(progress: UserProgress) => boolean>(() => true);
+  render(
+    <MemoryRouter initialEntries={[`/lesson/${id}`]}>
+      <ProgressProvider storage={{ load: () => saved, save }}>
+        <AppRoutes />
+      </ProgressProvider>
+    </MemoryRouter>,
+  );
+  return { user: userEvent.setup(), save };
+}
+
+const main = () => within(screen.getByRole('main'));
+const finishButton = () => main().getByRole('button', { name: 'Mark lesson complete' });
+
+async function tickAll(user: ReturnType<typeof userEvent.setup>) {
+  for (const box of main().getAllByRole('checkbox')) await user.click(box);
+}
+
+describe('lesson page', () => {
+  it('walks through the seven steps in order', () => {
+    renderLesson('lesson-1-1');
+    expect(
+      main()
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      'Step 1 Learn the idea',
+      'Step 2 Find it on your controller',
+      'Step 3 Find it in DJUCED',
+      'Step 4 See how it is done',
+      'Step 5 Practise',
+      'Step 6 Check what you know',
+      'Step 7 Finish the lesson',
+    ]);
+  });
+
+  it('lets a learner retry a question until it is right', async () => {
+    const { user } = renderLesson('lesson-1-1');
+    const quiz = within(
+      main().getByRole('group', { name: 'Where does the music actually play from?' })
+        .parentElement as HTMLElement,
+    );
+    const check = quiz.getByRole('button', { name: 'Check answer' });
+    expect(check).toBeDisabled();
+
+    await user.click(quiz.getByRole('radio', { name: 'The controller' }));
+    await user.click(check);
+    expect(quiz.getByRole('status')).toHaveTextContent('Not quite.');
+
+    await user.click(quiz.getByRole('radio', { name: 'DJUCED on your laptop' }));
+    expect(quiz.getByRole('status')).toBeEmptyDOMElement();
+    await user.click(check);
+    expect(quiz.getByRole('status')).toHaveTextContent('Correct.');
+  });
+
+  it('does not complete until every item is ticked', async () => {
+    const { user, save } = renderLesson('lesson-1-1');
+    await user.click(finishButton());
+    expect(main().getByText(/Tick every item first/)).toBeInTheDocument();
+    expect(save).not.toHaveBeenCalledWith(
+      expect.objectContaining({ completedLessonIds: ['lesson-1-1'] }),
+    );
+  });
+
+  it('saves the completed lesson, moves focus and leads to a fresh next lesson', async () => {
+    const { user, save } = renderLesson('lesson-1-1');
+    await tickAll(user);
+    await user.click(finishButton());
+
+    expect(save).toHaveBeenLastCalledWith(
+      expect.objectContaining({ completedLessonIds: ['lesson-1-1'] }),
+    );
+    const heading = main().getByRole('heading', { name: 'Lesson complete' });
+    expect(heading.parentElement).toHaveFocus();
+
+    await user.click(main().getByRole('link', { name: 'Next: 1.2 Deck A and Deck B' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Deck A and Deck B');
+    for (const box of main().getAllByRole('checkbox')) expect(box).not.toBeChecked();
+  });
+
+  it('celebrates the end of a module and points to the next one', async () => {
+    const { user } = renderLesson('lesson-1-6', {
+      completedLessonIds: LESSONS.slice(0, 5).map((lesson) => lesson.id),
+    });
+    await tickAll(user);
+    await user.click(finishButton());
+    expect(main().getByText(/You have finished module 1/)).toBeInTheDocument();
+    expect(main().getByRole('link', { name: /Next: 2.1/ })).toBeInTheDocument();
+  });
+
+  it('keeps questions available in a completed lesson', () => {
+    renderLesson('lesson-1-1', { completedLessonIds: ['lesson-1-1'] });
+    expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument();
+    expect(main().getAllByRole('radio').length).toBeGreaterThan(0);
+  });
+
+  it('says so when a lesson is not written yet', () => {
+    renderLesson('lesson-2-1');
+    expect(main().getByText('This lesson has not been written yet.')).toBeInTheDocument();
+    expect(main().queryByRole('button', { name: 'Mark lesson complete' })).not.toBeInTheDocument();
+  });
+});

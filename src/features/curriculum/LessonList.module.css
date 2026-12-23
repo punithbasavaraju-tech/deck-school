@@ -42,7 +42,7 @@
   min-width: 0;
 }
 
-.done {
+.note {
   color: var(--color-text-soft);
   font-size: var(--text-sm);
 }
