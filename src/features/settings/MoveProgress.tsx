@@ -8,6 +8,7 @@ import styles from './SettingsPage.module.css';
 export function MoveProgress() {
   const id = useId();
   const { progress, replaceProgress } = useProgress();
+  const [copied, setCopied] = useState<string>();
   const [message, setMessage] = useState<string>();
   const [pasted, setPasted] = useState('');
   const [found, setFound] = useState<UserProgress>();
@@ -16,9 +17,9 @@ export function MoveProgress() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(code);
-      setMessage('Copied. Send it to yourself and paste it on the other device.');
+      setCopied('Copied. Send it to yourself and paste it on the other device.');
     } catch {
-      setMessage('Your browser did not allow copying. Select the code above and copy it by hand.');
+      setCopied('Your browser did not allow copying. Select the code above and copy it by hand.');
     }
   }
 
@@ -39,6 +40,7 @@ export function MoveProgress() {
         <button type="button" className="button" onClick={() => void copy()}>
           Copy the code
         </button>
+        <p role="status">{copied}</p>
         <p>Your own songs are not in the code. Add them again on the other device.</p>
       </div>
       <form
@@ -88,8 +90,8 @@ export function MoveProgress() {
             Check the code
           </button>
         )}
+        <p role="status">{message}</p>
       </form>
-      <p role="status">{message}</p>
     </div>
   );
 }
