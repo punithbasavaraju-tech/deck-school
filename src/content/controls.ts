@@ -13,6 +13,7 @@ export interface ControllerControl {
  * the DJUCED MK2 mapping. "deck" controls appear once on each side of the controller.
  */
 export const CONTROLS: readonly ControllerControl[] = [
+  { id: 'usb', name: 'USB port', zone: 'back', where: 'Back panel, beside the speaker output' },
   { id: 'speaker-output', name: 'Speaker output (RCA)', zone: 'back', where: 'Back panel' },
   { id: 'jog-wheel', name: 'Jog wheel', zone: 'deck', where: 'The large wheel' },
   {

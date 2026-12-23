@@ -60,7 +60,7 @@ Checked on 2026-12-23 against the official pages listed in `src/content/sources.
 - The Hercules video page covers importing music, beatmatching, EQ and filters, stems and scratching. Only lesson 1.3 has a matching video in Module 1.
 - The USB port is on the back, beside the speaker output (from the layout drawing in the manual PDF).
 
-## Milestone 3, part 2: Modules 2 to 12 (awaiting approval)
+## Milestone 3, part 2: Modules 2 to 12 (changed at review, see part 3)
 
 Built: the remaining 73 lessons, in the style approved with Module 1, so all 79 lessons are written. Each control in a lesson now also says where it sits on the MK2. "Coming soon" and the "not written yet" page are gone.
 
@@ -76,3 +76,27 @@ Still uncertain, and worded carefully in the lessons:
 - No lesson has been tried on a real controller.
 - Official documents disagree on the order of Toneplay pads 5 to 8 (lesson 10.6) and on what DEPTH and BEAT control (lessons 11.2 and 11.3). Learners are told to follow the screen.
 - The DJUCED documents do not spell out how to add single tracks to a playlist (lesson 2.6), or what turning the jog wheel does without SHIFT while a track is paused (lessons 5.3 and 11.5).
+
+## Milestone 3, part 3: pictures and follow-along exercises (awaiting approval)
+
+Asked for at review: the lessons were text only. Built, for all 79 lessons:
+
+- **An original drawing of the MK2** with every control in place. It lights and zooms to the controls of the lesson. This is most of the diagram planned for Milestone 4.
+- **"Find it" game:** the learner taps the named control on the drawing.
+- **A simplified DJUCED drawing** that lights the area to look at.
+- **Follow-along steps:** one step at a time with the control lit, the movement drawn, and a timer when the step has a length.
+- **An on-screen exercise with sound** in each lesson: tapping, beatmatching, mixer, pads, effects, cue, beatgrid, ordering and choosing.
+
+Decisions:
+
+- **Exercises are simulations in the browser.** They do not read the controller or control DJUCED, and say so by ending with "now do it for real".
+- **All exercise music is made in code** (`src/features/exercises/sound`). No recordings, nothing to license, and nothing plays before a tap.
+- **Exercises never block completion** and their results are not saved. Saving belongs to Milestone 6.
+- **Lesson pictures are read from the step text** (`readStep.ts`), with corrections in `src/content/stepPictures.ts`. Lesson exercises are listed in `src/content/exercises.ts`.
+- **Word lists and common mistakes are folded away** to keep less text on the page.
+
+Limits:
+
+- The sound has been checked for running and reacting, not judged by ear.
+- The DJUCED drawing is simplified, so positions can differ from the real window.
+- Wireless headphones delay the sound. The timing exercises say so.

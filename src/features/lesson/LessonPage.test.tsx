@@ -103,4 +103,40 @@ describe('lesson page', () => {
     expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument();
     expect(main().getAllByRole('radio').length).toBeGreaterThan(0);
   });
+
+  it('shows each step with a picture of the control to use', async () => {
+    const { user } = renderLesson('lesson-7-1');
+    const step = main().getByRole('region', { name: /See how it is done/ });
+    expect(within(step).getByText(/Step 1 of/)).toBeInTheDocument();
+    expect(within(step).getByRole('img', { name: /Drawing of/ })).toBeInTheDocument();
+    await user.click(within(step).getByRole('button', { name: 'Next' }));
+    expect(within(step).getByText(/Step 2 of/)).toBeInTheDocument();
+  });
+
+  it('lets a learner find a control with the keyboard', async () => {
+    const { user } = renderLesson('lesson-7-2');
+    const step = main().getByRole('region', { name: /Find it on your controller/ });
+    expect(within(step).getByText(/Find it: 1 of/)).toHaveTextContent(/Find it: 1 of/);
+    await user.click(within(step).getByRole('button', { name: 'Mixer' }));
+    within(within(step).getByRole('group', { name: /Drawing of Mixer/ }))
+      .getByRole('button', { name: /crossfader/i })
+      .focus();
+    await user.keyboard('{Enter}');
+    expect(within(step).getByText('Yes, that is it.')).toBeInTheDocument();
+  });
+
+  it('checks the order in an ordering exercise', async () => {
+    const { user } = renderLesson('lesson-1-1');
+    const step = main().getByRole('region', { name: /Practise/ });
+    for (const name of [
+      /DJUCED plays the file/,
+      /USB cable/,
+      /The controller/,
+      /Speaker cable/,
+      /Your speakers/,
+    ]) {
+      await user.click(within(step).getByRole('button', { name }));
+    }
+    expect(within(step).getByText(/That is the path/)).toBeInTheDocument();
+  });
 });

@@ -1,14 +1,20 @@
 import { Clock, Ear, ListMusic, TriangleAlert } from 'lucide-react';
 import { Link } from 'react-router';
+import { findExercise } from '../../content/exercises';
 import { findTerm } from '../../content/glossary';
 import { findLesson } from '../../content/modules';
 import { SOURCES, SOURCES_CHECKED } from '../../content/sources';
 import type { LessonContent } from '../../types/lesson';
-import { ControllerMap } from '../controller-guide/ControllerMap';
+import { ControlExplorer } from '../controller-guide/ControlExplorer';
+import { FindControlGame } from '../controller-guide/FindControlGame';
+import { DjucedScreen } from '../djuced-screen/DjucedScreen';
+import { readRegions } from '../djuced-screen/regions';
+import { Exercise } from '../exercises/Exercise';
 import { FinishLesson } from './FinishLesson';
 import styles from './LessonBody.module.css';
 import { LessonSection } from './LessonSection';
 import { QuizCard } from './QuizCard';
+import { StepPlayer } from './StepPlayer';
 
 function describeTracks(tracks: number): string {
   if (tracks === 0) return 'No music needed';
@@ -19,6 +25,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
   const terms = content.termIds.map(findTerm).filter((term) => term !== undefined);
   const prerequisites = content.prerequisites.map(findLesson).filter((item) => item !== undefined);
   const sources = SOURCES.filter((source) => content.sourceIds.includes(source.id));
+  const exercise = findExercise(content.lessonId);
   return (
     <>
       <ul className={styles.facts}>
@@ -42,25 +49,30 @@ export function LessonBody({ content }: { content: LessonContent }) {
         {content.explanation.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <h3>Words to know</h3>
-        <dl className={styles.pairs}>
-          {terms.map((term) => (
-            <div key={term.id}>
-              <dt>{term.term}</dt>
-              <dd>{term.meaning}</dd>
-            </div>
-          ))}
-        </dl>
+        <details className={styles.more}>
+          <summary>Words to know</summary>
+          <dl className={styles.pairs}>
+            {terms.map((term) => (
+              <div key={term.id}>
+                <dt>{term.term}</dt>
+                <dd>{term.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </LessonSection>
 
       <LessonSection step={2} title="Find it on your controller">
-        <ControllerMap controls={content.controls} />
+        <ControlExplorer controls={content.controls} />
+        <h3>Now find them yourself</h3>
+        <FindControlGame controlIds={content.controls.map(({ controlId }) => controlId)} />
       </LessonSection>
 
       <LessonSection step={3} title="Find it in DJUCED">
         <p>
           <strong>Where to look:</strong> {content.djuced.location}
         </p>
+        <DjucedScreen lit={readRegions(content.djuced.location)} />
         <ul>
           {content.djuced.details.map((detail) => (
             <li key={detail}>{detail}</li>
@@ -70,11 +82,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
 
       <LessonSection step={4} title="See how it is done">
         <p>{content.demonstration.intro}</p>
-        <ol>
-          {content.demonstration.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
+        <StepPlayer lessonId={content.lessonId} steps={content.demonstration.steps} mode="watch" />
         {content.demonstration.video && (
           <p>
             <a
@@ -90,6 +98,13 @@ export function LessonBody({ content }: { content: LessonContent }) {
       </LessonSection>
 
       <LessonSection step={5} title="Practise">
+        {exercise && (
+          <>
+            <h3>Warm up on this screen</h3>
+            <Exercise spec={exercise} />
+          </>
+        )}
+        <h3>Now do it for real</h3>
         {content.practice.safety && (
           <p className={styles.safety}>
             <TriangleAlert aria-hidden="true" size={22} />
@@ -115,26 +130,24 @@ export function LessonBody({ content }: { content: LessonContent }) {
             ))}
           </ul>
         )}
-        <ol>
-          {content.practice.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
+        <StepPlayer lessonId={content.lessonId} steps={content.practice.steps} mode="do" />
         <p className={styles.listen}>
           <Ear aria-hidden="true" size={22} />
           <span>
             <strong>What you should hear:</strong> {content.listenFor}
           </span>
         </p>
-        <h3>Common mistakes</h3>
-        <dl className={styles.pairs}>
-          {content.mistakes.map(({ problem, fix }) => (
-            <div key={problem}>
-              <dt>{problem}</dt>
-              <dd>{fix}</dd>
-            </div>
-          ))}
-        </dl>
+        <details className={styles.more}>
+          <summary>Something not right? Common mistakes and fixes</summary>
+          <dl className={styles.pairs}>
+            {content.mistakes.map(({ problem, fix }) => (
+              <div key={problem}>
+                <dt>{problem}</dt>
+                <dd>{fix}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
       </LessonSection>
 
       <LessonSection step={6} title="Check what you know">

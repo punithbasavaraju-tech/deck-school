@@ -1,0 +1,126 @@
+.player {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 620px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+}
+
+.player button {
+  gap: var(--space-1);
+}
+
+.progress {
+  display: flex;
+  gap: var(--space-half);
+}
+
+.progress span {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+
+.progress span[data-done] {
+  background: var(--color-accent);
+}
+
+.words {
+  min-height: 6.5em;
+}
+
+.words p {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.count {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.activity {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  aspect-ratio: 1.4;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  font-weight: 700;
+}
+
+.activity svg {
+  color: var(--color-accent);
+}
+
+.beats {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.beats span {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--color-accent);
+  border-radius: 50%;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  animation: beat 2s infinite;
+}
+
+.beats span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.beats span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.beats span:nth-child(4) {
+  animation-delay: 1.5s;
+}
+
+@keyframes beat {
+  0%,
+  20% {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  25%,
+  100% {
+    background: transparent;
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.buttons button:disabled {
+  border-color: var(--color-line);
+  color: var(--color-text-soft);
+  cursor: not-allowed;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.done svg {
+  flex: none;
+  color: var(--color-success);
+}

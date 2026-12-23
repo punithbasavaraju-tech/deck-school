@@ -1,0 +1,144 @@
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram[data-pickable] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.case {
+  fill: var(--color-panel);
+  stroke: var(--color-line);
+  stroke-width: 2;
+}
+
+.divider,
+.detail,
+.pointer {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 2;
+}
+
+.pointer {
+  stroke: var(--color-text-soft);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.body {
+  fill: var(--color-raised);
+  stroke: #6b6862;
+  stroke-width: 1.5;
+}
+
+.cap {
+  fill: var(--color-text-soft);
+}
+
+.label,
+.padLabel,
+.deckName,
+.badgeText {
+  fill: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.padLabel {
+  font-size: 18px;
+}
+
+.deckName {
+  fill: var(--color-text-soft);
+  font-family: var(--font-heading);
+  font-size: 48px;
+}
+
+.meterLight {
+  fill: var(--color-success);
+}
+
+.meterRed {
+  fill: var(--color-danger);
+}
+
+.diagram [data-lit] .body {
+  fill: #6a3f22;
+  stroke: var(--color-accent);
+  stroke-width: 4;
+  animation: glow 1.4s ease-in-out infinite alternate;
+}
+
+.diagram [data-lit] .cap {
+  fill: var(--color-accent);
+}
+
+@keyframes glow {
+  to {
+    fill: #8d5229;
+  }
+}
+
+.badge,
+.motionDisc {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+.motion {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.badgeText {
+  fill: var(--color-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.where {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 72px;
+  padding: var(--space-1);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.locator {
+  flex: none;
+  width: 84px;
+}
+
+.window {
+  fill: rgb(229 138 75 / 30%);
+  stroke: var(--color-accent);
+  stroke-width: 20;
+}
+
+.locator .case,
+.locator .detail,
+.locator .divider {
+  stroke: var(--color-text-soft);
+  stroke-width: 12;
+}

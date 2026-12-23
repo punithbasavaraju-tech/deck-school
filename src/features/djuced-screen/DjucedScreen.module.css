@@ -1,0 +1,96 @@
+.figure {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.figure figcaption {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.figure strong {
+  color: var(--color-text);
+}
+
+.window {
+  fill: #0d0d0d;
+}
+
+.panel,
+.block {
+  fill: var(--color-raised);
+}
+
+.block {
+  fill: #474440;
+}
+
+.title,
+.small,
+.list {
+  fill: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.small {
+  fill: var(--color-text-soft);
+  font-size: 12px;
+}
+
+.list {
+  font-weight: 400;
+}
+
+.heading .list {
+  fill: var(--color-text-soft);
+}
+
+.line,
+.knobs,
+.meter,
+.wave,
+.waveB,
+.playhead {
+  fill: none;
+  stroke: #77736c;
+  stroke-width: 3;
+}
+
+.knobs {
+  stroke: var(--color-text-soft);
+  stroke-width: 7;
+}
+
+.meter {
+  stroke: var(--color-success);
+  stroke-width: 6;
+}
+
+.wave {
+  stroke: #c98d6a;
+}
+
+.waveB {
+  stroke: #8aa9a0;
+}
+
+.playhead {
+  stroke: var(--color-text);
+}
+
+.lit {
+  fill: rgb(229 138 75 / 14%);
+  stroke: var(--color-accent);
+  stroke-width: 5;
+}
