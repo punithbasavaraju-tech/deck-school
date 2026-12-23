@@ -132,7 +132,7 @@ Decisions:
 
 Uncertain, and said so in the guide: the two documents name the effect knobs differently, and disagree on the order of Toneplay pads 5 to 8. The guide has not been tried beside a real controller.
 
-## Milestone 5: your own tracks (awaiting approval)
+## Milestone 5: your own tracks (approved 2026-12-23)
 
 - **Four slots that start with the course tracks.** Each can be replaced with a song from the device, emptied, or given its course track back.
 - **A fifth track is refused** before anything is read or saved. Storage only has places for slots 1 to 4.
