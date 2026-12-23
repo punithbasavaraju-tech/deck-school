@@ -1,4 +1,5 @@
 import type { LessonContent } from '../../types/lesson';
+import { extraQuestion } from '../extraQuestions';
 import { MODULE_01 } from './module01';
 import { MODULE_02 } from './module02';
 import { MODULE_03 } from './module03';
@@ -12,7 +13,7 @@ import { MODULE_10 } from './module10';
 import { MODULE_11 } from './module11';
 import { MODULE_12 } from './module12';
 
-export const LESSON_CONTENT: readonly LessonContent[] = [
+const WRITTEN: readonly LessonContent[] = [
   ...MODULE_01,
   ...MODULE_02,
   ...MODULE_03,
@@ -26,6 +27,11 @@ export const LESSON_CONTENT: readonly LessonContent[] = [
   ...MODULE_11,
   ...MODULE_12,
 ];
+
+export const LESSON_CONTENT: readonly LessonContent[] = WRITTEN.map((content) => {
+  const extra = extraQuestion(content.lessonId);
+  return extra ? { ...content, quiz: [...content.quiz, extra] } : content;
+});
 
 export function findLessonContent(lessonId: string | undefined): LessonContent | undefined {
   return LESSON_CONTENT.find((content) => content.lessonId === lessonId);

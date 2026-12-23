@@ -4,9 +4,13 @@ import {
   EMPTY_PROGRESS,
   getModuleStatus,
   getUpcomingLessons,
+  isTicked,
   overallPercent,
   parseProgress,
   type UserProgress,
+  withAnswer,
+  withSessionDone,
+  withTick,
 } from './progress';
 import { localProgressStorage, PROGRESS_KEY } from './progressStorage';
 
@@ -76,6 +80,33 @@ describe('saved progress', () => {
     const progress = { completedLessonIds: ['lesson-1-1'], currentLessonId: 'lesson-1-2' };
     expect(localProgressStorage.save(progress)).toBe(true);
     expect(localProgressStorage.load()).toEqual(progress);
+  });
+
+  it('keeps answers, ticks and sessions, and drops damaged ones', () => {
+    const progress = withSessionDone(
+      withTick(withAnswer(EMPTY_PROGRESS, 'q-1', 'wrong'), 'lesson-1-1', 1, true),
+      'session-hands',
+    );
+    localProgressStorage.save(progress);
+    expect(localProgressStorage.load()).toEqual(progress);
+    expect(
+      parseProgress({
+        answers: { a: 'right', b: 'maybe' },
+        ticks: ['lesson-1-1:0', 4],
+        sessions: { one: { timesDone: 'x' }, two: null },
+      }),
+    ).toEqual({ completedLessonIds: [], answers: { a: 'right' }, ticks: ['lesson-1-1:0'] });
+    expect(parseProgress({ answers: 5, ticks: 'x', sessions: [1] })).toEqual(EMPTY_PROGRESS);
+  });
+
+  it('clears only the ticks of a finished session, and counts it', () => {
+    let progress = withTick(EMPTY_PROGRESS, 'session-a', 0, true);
+    progress = withTick(progress, 'session-ab', 0, true);
+    progress = withSessionDone(withSessionDone(progress, 'session-a'), 'session-a');
+    expect(isTicked(progress, 'session-a', 0)).toBe(false);
+    expect(isTicked(progress, 'session-ab', 0)).toBe(true);
+    expect(progress.sessions?.['session-a']?.timesDone).toBe(2);
+    expect(isTicked(withTick(progress, 'session-ab', 0, false), 'session-ab', 0)).toBe(false);
   });
 
   it.each(['not json', 'null', '[]', '"text"', '{"completedLessonIds":5}'])(

@@ -8,8 +8,10 @@ import { GlossaryPage } from '../features/glossary/GlossaryPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { NotFoundPage } from '../features/not-found/NotFoundPage';
 import { PracticeLibraryPage } from '../features/practice-library/PracticeLibraryPage';
-import { UpcomingPage } from '../features/placeholders/UpcomingPage';
-import { UPCOMING } from '../features/placeholders/upcoming';
+import { PracticePage } from '../features/practice/PracticePage';
+import { SessionPage } from '../features/practice/SessionPage';
+import { QuickQuizPage } from '../features/quiz/QuickQuizPage';
+import { SettingsPage } from '../features/settings/SettingsPage';
 
 export function AppRoutes() {
   return (
@@ -21,9 +23,11 @@ export function AppRoutes() {
         <Route path="lesson/:lessonId" element={<LessonPage />} />
         <Route path="controller/:controlId?" element={<ControllerGuidePage />} />
         <Route path="practice-library" element={<PracticeLibraryPage />} />
-        <Route path="practice" element={<UpcomingPage {...UPCOMING.practice} />} />
+        <Route path="practice" element={<PracticePage />} />
+        <Route path="practice/quick-quiz" element={<QuickQuizPage />} />
+        <Route path="practice/:sessionId" element={<SessionPage />} />
         <Route path="glossary" element={<GlossaryPage />} />
-        <Route path="settings" element={<UpcomingPage {...UPCOMING.settings} />} />
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

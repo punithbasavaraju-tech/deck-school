@@ -1,11 +1,32 @@
-export interface QuizQuestion {
+interface Question {
   id: string;
   prompt: string;
+  explanation: string;
+}
+
+/** Choose one answer. A scenario first describes something that happens at the decks. */
+export interface ChoiceQuestion extends Question {
+  kind: 'choice' | 'scenario';
+  situation?: string;
   options: readonly string[];
   /** Position of the right answer in `options`. */
   answer: number;
-  explanation: string;
 }
+
+export interface OrderQuestion extends Question {
+  kind: 'order';
+  /** In the right order. */
+  items: readonly string[];
+}
+
+/** Tap a control on the drawing. */
+export interface ControlQuestion extends Question {
+  kind: 'control';
+  /** Drawn parts that count as right. */
+  parts: readonly string[];
+}
+
+export type QuizQuestion = ChoiceQuestion | OrderQuestion | ControlQuestion;
 
 export interface ExternalLink {
   label: string;

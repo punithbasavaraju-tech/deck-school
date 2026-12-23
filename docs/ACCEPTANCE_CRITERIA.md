@@ -24,8 +24,8 @@
 - [ ] Every lesson contains objective, duration, steps, practice and completion check.
 - [ ] Controller references are MK2-specific.
 - [ ] DJUCED edition/version caveats are visible where relevant.
-- [ ] Learner can retry lessons and quizzes.
-- [ ] Progress persists.
+- [x] Learner can retry lessons and quizzes.
+- [x] Progress persists.
 
 ## Controller guide
 - [x] Deck A/B controls explained.
@@ -50,7 +50,7 @@
 - [ ] TypeScript strict mode.
 - [ ] Lint, typecheck, tests and build pass.
 - [x] Four-track limit tested at service layer.
-- [ ] Progress persistence tested.
+- [x] Progress persistence tested.
 - [ ] No secrets or personal audio files in Git.
 - [ ] GitHub Actions workflow runs quality gates.
 - [ ] GitHub Pages deployment instructions verified.

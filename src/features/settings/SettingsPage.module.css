@@ -1,0 +1,87 @@
+.section {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  max-width: 820px;
+  margin-top: var(--space-5);
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.numbers dt {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.numbers dd {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.move {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.move > div,
+.move > form {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.move label {
+  font-weight: 700;
+}
+
+.move textarea {
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-text-soft);
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+  color: var(--color-text);
+  font: inherit;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+
+.move button:disabled {
+  border-color: var(--color-line);
+  color: var(--color-text-soft);
+  cursor: not-allowed;
+}
+
+.confirm {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-control);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.sources summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  cursor: pointer;
+}
+
+.sources a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}

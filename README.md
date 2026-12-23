@@ -6,7 +6,7 @@ A step-by-step learning companion for the **Hercules DJControl Inpulse 300 MK2**
 
 Teach a complete beginner to understand DJ fundamentals and confidently perform a coherent two-deck mix, using no more than **four practice tracks** at a time.
 
-The app is built in milestones. The foundation, the learning dashboard, all 79 lessons with pictures, mixing examples you can hear and on-screen exercises, the controller guide, the glossary and a practice library for your own tracks are in place; practice sessions and settings come later.
+The app is built in milestones. The foundation, the learning dashboard, all 79 lessons with pictures, mixing examples you can hear and on-screen exercises, the controller guide, the glossary, a practice library for your own tracks, guided practice sessions and settings are in place; polish and release come last.
 
 ## Read these files first
 

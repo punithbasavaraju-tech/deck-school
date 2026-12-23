@@ -1,0 +1,35 @@
+.position a {
+  display: inline-block;
+  padding-block: 10px;
+}
+
+.round,
+.score {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  max-width: 720px;
+  margin-top: var(--space-4);
+}
+
+.round > div {
+  width: 100%;
+}
+
+.count {
+  color: var(--color-text-soft);
+  font-weight: 700;
+}
+
+.score {
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+}
+
+.score a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}

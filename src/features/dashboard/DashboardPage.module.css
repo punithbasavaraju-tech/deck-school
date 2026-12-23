@@ -40,3 +40,12 @@
 .setup dd {
   font-weight: 700;
 }
+
+.practise {
+  margin-top: var(--space-2);
+}
+
+.practise a {
+  display: inline-block;
+  padding-block: 10px;
+}

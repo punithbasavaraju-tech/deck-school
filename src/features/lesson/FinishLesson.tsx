@@ -2,7 +2,13 @@ import { ArrowRight, CircleCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { findLesson, findModule } from '../../content/modules';
-import { getModuleStatus, getUpcomingLessons, isLessonComplete } from '../progress/progress';
+import { Checklist } from '../progress/Checklist';
+import {
+  getModuleStatus,
+  getUpcomingLessons,
+  isLessonComplete,
+  isTicked,
+} from '../progress/progress';
 import { useProgress } from '../progress/progressContext';
 import styles from './FinishLesson.module.css';
 
@@ -13,7 +19,6 @@ interface Props {
 
 export function FinishLesson({ lessonId, criteria }: Props) {
   const { progress, completeLesson } = useProgress();
-  const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set());
   const [reminder, setReminder] = useState(false);
   const [justFinished, setJustFinished] = useState(false);
 
@@ -26,7 +31,7 @@ export function FinishLesson({ lessonId, criteria }: Props) {
       className={styles.form}
       onSubmit={(event) => {
         event.preventDefault();
-        if (ticked.size < criteria.length) {
+        if (!criteria.every((_, index) => isTicked(progress, lessonId, index))) {
           setReminder(true);
           return;
         }
@@ -35,22 +40,13 @@ export function FinishLesson({ lessonId, criteria }: Props) {
       }}
     >
       <p>Tick each one when it is true for you. Only you can tell: the app cannot check.</p>
-      {criteria.map((item) => (
-        <label key={item}>
-          <input
-            type="checkbox"
-            checked={ticked.has(item)}
-            onChange={(event) => {
-              const next = new Set(ticked);
-              if (event.target.checked) next.add(item);
-              else next.delete(item);
-              setTicked(next);
-              setReminder(false);
-            }}
-          />
-          {item}
-        </label>
-      ))}
+      <Checklist
+        ownerId={lessonId}
+        items={criteria}
+        onChange={() => {
+          setReminder(false);
+        }}
+      />
       <button type="submit" className="button">
         Mark lesson complete
       </button>

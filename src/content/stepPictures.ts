@@ -215,4 +215,16 @@ export const STEP_PICTURES: Readonly<Record<string, readonly (readonly [string, 
     ['Reset, breathe', 'A.gain A.high A.mid A.low A.filter'],
   ],
   'lesson-12-8': [['Use at least one', 'A.low B.low A.pad1']],
+  'session-hands': [['Look away from the controller', 'A.play A.cue A.tempo A.volume crossfader']],
+  'session-start': [
+    ['Listen for ten seconds', 'B.cue'],
+    ['Repeat ten times', 'B.play B.cue'],
+  ],
+  'session-beatmatch': [['Press play on Deck A, then', 'A.play B.play']],
+  'session-bass-swap': [['Return every EQ knob', 'A.high A.mid A.low B.high B.mid B.low']],
+  'session-set': [
+    ['Load your first two tracks', 'A.load B.load'],
+    ['Make your first transition', 'B.tempo B.jogRing A.low B.low'],
+    ['Make your second and third', 'A.tempo A.jogRing A.low B.low'],
+  ],
 };

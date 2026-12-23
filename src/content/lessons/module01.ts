@@ -65,6 +65,7 @@ export const MODULE_01: readonly LessonContent[] = [
     ],
     quiz: [
       {
+        kind: 'choice',
         id: 'q-1-1-a',
         prompt: 'Where does the music actually play from?',
         options: ['The controller', 'DJUCED on your laptop', 'The speakers'],
@@ -72,6 +73,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'DJUCED plays the files stored on your laptop. The controller operates it.',
       },
       {
+        kind: 'choice',
         id: 'q-1-1-b',
         prompt: 'Where should your speakers be plugged in?',
         options: [
@@ -149,6 +151,7 @@ export const MODULE_01: readonly LessonContent[] = [
     ],
     quiz: [
       {
+        kind: 'choice',
         id: 'q-1-2-a',
         prompt: 'What does DJUCED call Deck B?',
         options: ['Deck 1', 'Deck 2', 'Deck 4'],
@@ -156,6 +159,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'Deck B is on the right, and DJUCED calls it deck 2.',
       },
       {
+        kind: 'choice',
         id: 'q-1-2-b',
         prompt:
           'Deck A is playing to the audience. Which deck do you use to prepare the next track?',
@@ -236,6 +240,7 @@ export const MODULE_01: readonly LessonContent[] = [
     ],
     quiz: [
       {
+        kind: 'choice',
         id: 'q-1-3-a',
         prompt: 'The crossfader is fully left. What does the audience hear?',
         options: ['Only Deck A', 'Only Deck B', 'Both decks'],
@@ -243,6 +248,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'Fully left means only the left deck, which is Deck A.',
       },
       {
+        kind: 'choice',
         id: 'q-1-3-b',
         prompt: 'Which knob changes the kick drum and bass the most?',
         options: ['HIGH', 'MID', 'LOW'],
@@ -250,6 +256,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'LOW controls the deep sounds.',
       },
       {
+        kind: 'choice',
         id: 'q-1-3-c',
         prompt: 'The level meter keeps reaching the red. What should you do?',
         options: ['Turn the level down', 'Turn the level up', 'Ignore it'],
@@ -342,6 +349,7 @@ export const MODULE_01: readonly LessonContent[] = [
     ],
     quiz: [
       {
+        kind: 'choice',
         id: 'q-1-4-a',
         prompt: 'You want a playing track to go a little faster for good. What do you move?',
         options: ['The tempo fader, up', 'The tempo fader, down', 'The top of the jog wheel'],
@@ -349,6 +357,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'Down is faster. The jog wheel changes the speed only while you turn it.',
       },
       {
+        kind: 'choice',
         id: 'q-1-4-b',
         prompt: 'What happens if you press CUE while the track is playing?',
         options: [
@@ -360,6 +369,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'CUE takes you back to your bookmark and stops there.',
       },
       {
+        kind: 'choice',
         id: 'q-1-4-c',
         prompt: 'Which part of the jog wheel gives a small nudge without stopping the track?',
         options: ['The top', 'Neither', 'The outer ring'],
@@ -448,6 +458,7 @@ export const MODULE_01: readonly LessonContent[] = [
     ],
     quiz: [
       {
+        kind: 'choice',
         id: 'q-1-5-a',
         prompt: 'You want to hear Deck B before the audience does. What do you press?',
         options: ['The master headphone button', 'The Deck B headphone button', 'ASSISTANT'],
@@ -455,6 +466,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'It sends Deck B to your headphones, even with its fader down.',
       },
       {
+        kind: 'choice',
         id: 'q-1-5-b',
         prompt: 'The room is too loud. Which knob do you turn down?',
         options: ['HEADPHONES', 'The browser knob', 'MASTER'],
@@ -550,6 +562,7 @@ export const MODULE_01: readonly LessonContent[] = [
     ],
     quiz: [
       {
+        kind: 'choice',
         id: 'q-1-6-a',
         prompt: 'What should you do before connecting the speakers?',
         options: [
@@ -561,6 +574,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'This prevents a sudden loud noise that could hurt your ears or the speakers.',
       },
       {
+        kind: 'choice',
         id: 'q-1-6-b',
         prompt: 'Which speakers can connect straight to the controller?',
         options: ['Powered speakers', 'Speakers without an amplifier', 'Any speakers'],
@@ -568,6 +582,7 @@ export const MODULE_01: readonly LessonContent[] = [
         explanation: 'Powered speakers have their own amplifier. Others need a separate one.',
       },
       {
+        kind: 'choice',
         id: 'q-1-6-c',
         prompt: 'What order should you start things in?',
         options: [

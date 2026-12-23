@@ -52,7 +52,7 @@ const NAMES: readonly (readonly [RegExp, readonly string[]])[] = [
   [/\bSHIFT\b|\bVinyl mode\b/, ['*.shift']],
   [/(?<!HOT )\bCUE\b/, ['*.cue']],
   [
-    /\bpress(?:es)? play\b|\bplay button\b|\bPause\b|\bpauses\b|\bTouch play\b|Deck [AB] (?:plays|is playing)|\bStart Deck\b/,
+    /\b[Pp]ress(?:es)? play\b|\bplay button\b|\bPause\b|\bpauses\b|\bTouch play\b|Deck [AB] (?:plays|is playing)|\bStart Deck\b/,
     ['*.play'],
   ],
   [

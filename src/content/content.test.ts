@@ -3,7 +3,10 @@ import { MAX_PRACTICE_TRACKS } from '../config/product';
 import { CONTROLS, findControl } from './controls';
 import { findTerm, GLOSSARY } from './glossary';
 import { LESSON_CONTENT } from './lessons';
-import { findLesson, LESSONS } from './modules';
+import { findLesson, LESSONS, MODULES } from './modules';
+import { findPart } from '../features/controller-guide/layout';
+import { pictureSteps } from '../features/controller-guide/readStep';
+import { SESSIONS } from './sessions';
 import { SOURCES } from './sources';
 
 const unique = (ids: readonly string[]) => new Set(ids).size === ids.length;
@@ -52,9 +55,37 @@ describe('lesson content', () => {
     const questions = LESSON_CONTENT.flatMap((content) => content.quiz);
     expect(unique(questions.map((question) => question.id))).toBe(true);
     for (const question of questions) {
-      expect(unique(question.options)).toBe(true);
-      expect(question.options[question.answer]).toBeDefined();
+      if (question.kind === 'order') {
+        expect(question.items.length).toBeGreaterThan(2);
+        expect(unique(question.items)).toBe(true);
+      } else if (question.kind === 'control') {
+        expect(question.parts.map(findPart)).not.toContain(undefined);
+      } else {
+        expect(unique(question.options)).toBe(true);
+        expect(question.options[question.answer]).toBeDefined();
+        if (question.kind === 'scenario') expect(question.situation).toBeTruthy();
+      }
     }
+  });
+
+  it('asks something other than a plain choice in every lesson, in three different ways', () => {
+    const kinds = LESSON_CONTENT.map(({ quiz }) => quiz.at(-1)?.kind);
+    expect(new Set(kinds)).toEqual(new Set(['scenario', 'order', 'control']));
+  });
+});
+
+describe('practice sessions', () => {
+  it('has one for every module, in course order', () => {
+    expect(SESSIONS.map(({ moduleId }) => moduleId)).toEqual(MODULES.map(({ id }) => id));
+    expect(unique(SESSIONS.map(({ id }) => id))).toBe(true);
+  });
+
+  it.each(SESSIONS)('$id has results to check and pictures of real controls', (session) => {
+    expect(session.tracks).toBeLessThanOrEqual(MAX_PRACTICE_TRACKS);
+    expect(session.results.length).toBeGreaterThan(1);
+    const lit = pictureSteps(session.id, session.steps).flatMap(({ highlights }) => highlights);
+    expect(lit.length).toBeGreaterThan(0);
+    for (const { partId } of lit) expect(findPart(partId), partId).toBeDefined();
   });
 });
 

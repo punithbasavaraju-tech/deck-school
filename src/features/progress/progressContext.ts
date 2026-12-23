@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { UserProgress } from './progress';
+import type { AnswerResult, UserProgress } from './progress';
 
 export interface ProgressContextValue {
   progress: UserProgress;
@@ -7,6 +7,12 @@ export interface ProgressContextValue {
   saveFailed: boolean;
   openLesson: (lessonId: string) => void;
   completeLesson: (lessonId: string) => void;
+  recordAnswer: (questionId: string, result: AnswerResult) => void;
+  /** Ticks an item of a lesson or session. */
+  tick: (ownerId: string, item: number, ticked: boolean) => void;
+  finishSession: (sessionId: string) => void;
+  /** Swaps in other progress: a loaded copy, or an empty one to start again. */
+  replaceProgress: (progress: UserProgress) => void;
 }
 
 export const ProgressContext = createContext<ProgressContextValue | null>(null);

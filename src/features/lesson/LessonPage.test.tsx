@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../../app/AppRoutes';
 import { LESSONS } from '../../content/modules';
+import { LibraryProvider } from '../practice-library/LibraryProvider';
 import { EMPTY_PROGRESS, type UserProgress } from '../progress/progress';
 import { ProgressProvider } from '../progress/ProgressProvider';
 
@@ -12,7 +13,11 @@ function renderLesson(id: string, saved: UserProgress = EMPTY_PROGRESS) {
   render(
     <MemoryRouter initialEntries={[`/lesson/${id}`]}>
       <ProgressProvider storage={{ load: () => saved, save }}>
-        <AppRoutes />
+        <LibraryProvider
+          storage={{ load: () => Promise.resolve([]), save: () => Promise.resolve() }}
+        >
+          <AppRoutes />
+        </LibraryProvider>
       </ProgressProvider>
     </MemoryRouter>,
   );
@@ -47,8 +52,9 @@ describe('lesson page', () => {
   it('lets a learner retry a question until it is right', async () => {
     const { user } = renderLesson('lesson-1-1');
     const quiz = within(
-      main().getByRole('group', { name: 'Where does the music actually play from?' })
-        .parentElement as HTMLElement,
+      main()
+        .getByRole('group', { name: 'Where does the music actually play from?' })
+        .closest('form')?.parentElement as HTMLElement,
     );
     const check = quiz.getByRole('button', { name: 'Check answer' });
     expect(check).toBeDisabled();
@@ -86,6 +92,20 @@ describe('lesson page', () => {
     await user.click(main().getByRole('link', { name: 'Next: 1.2 Deck A and Deck B' }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Deck A and Deck B');
     for (const box of main().getAllByRole('checkbox')) expect(box).not.toBeChecked();
+  });
+
+  it('remembers ticks and right answers from an earlier visit', () => {
+    renderLesson('lesson-1-1', {
+      completedLessonIds: [],
+      ticks: ['lesson-1-1:1'],
+      answers: { 'q-1-1-a': 'right', 'q-1-1-b': 'wrong' },
+    });
+    const [first, second] = main().getAllByRole('checkbox');
+    expect(first).not.toBeChecked();
+    expect(second).toBeChecked();
+    expect(main().getByText('1 of 3 right.')).toBeInTheDocument();
+    expect(main().getByRole('radio', { name: 'DJUCED on your laptop' })).toBeChecked();
+    expect(main().getAllByText('Correct.')).toHaveLength(1);
   });
 
   it('celebrates the end of a module and points to the next one', async () => {

@@ -148,3 +148,20 @@ Decisions:
 - **Files up to 200 MB**, in any format that the browser can play. The shape is not drawn for songs over 15 minutes, to spare phones.
 - **When the browser cannot save**, the change still works until the page closes, and the page says so.
 - **`fake-indexeddb`** is a new test-only dependency.
+
+## Milestone 6: practice sessions and progress (awaiting approval)
+
+- **Twelve practice sessions**, one per module, from 5 to 25 minutes. Each has pictured steps, timers and a list of results to tick. Two-deck sessions let the learner pick two tracks from the library.
+- **Three new kinds of question**: tap the control on the drawing, put steps in order, and "what would you do?". Every lesson has one, 79 in all.
+- **A quick quiz** of six questions. Wrong answers come back first, then new questions from finished lessons.
+- **Ticks and answers are saved inside lessons**, and finished sessions are counted.
+- **Settings**: progress totals, a code to move progress to another device, delete progress, remove own songs, and sources.
+
+Decisions:
+
+- **Nothing is locked.** Later sessions say "Easier after module N" and open anyway.
+- **Results are the learner's own report.** The app says that it cannot hear them.
+- **Progress moves as copied text**, because there are no accounts and no server. Songs are not in the code.
+- **Old saved progress still loads.** The new fields are optional, and damaged ones are dropped.
+
+Not tried beside a real controller.

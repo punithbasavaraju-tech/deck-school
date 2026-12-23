@@ -12,10 +12,10 @@ import { DjucedScreen } from '../djuced-screen/DjucedScreen';
 import { readRegions } from '../djuced-screen/regions';
 import { Exercise } from '../exercises/Exercise';
 import { MixExample } from '../mix-example/MixExample';
+import { LessonQuiz } from '../quiz/LessonQuiz';
 import { FinishLesson } from './FinishLesson';
 import styles from './LessonBody.module.css';
 import { LessonSection } from './LessonSection';
-import { QuizCard } from './QuizCard';
 import { StepPlayer } from './StepPlayer';
 
 function describeTracks(tracks: number): string {
@@ -161,10 +161,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
       </LessonSection>
 
       <LessonSection step={6} title="Check what you know">
-        <p>Try each question as many times as you like.</p>
-        {content.quiz.map((question) => (
-          <QuizCard key={question.id} question={question} />
-        ))}
+        <LessonQuiz questions={content.quiz} />
       </LessonSection>
 
       <LessonSection step={7} title="Finish the lesson">

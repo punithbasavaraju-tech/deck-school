@@ -1,9 +1,11 @@
+import { Link } from 'react-router';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { MAX_PRACTICE_TRACKS, PRODUCT } from '../../config/product';
 import { MODULES } from '../../content/modules';
 import { ModuleCard } from '../curriculum/ModuleCard';
 import { useLibrary } from '../practice-library/libraryContext';
 import { LibraryStatus } from '../practice-library/LibraryStatus';
+import { suggestSession } from '../practice/suggestSession';
 import { useProgress } from '../progress/progressContext';
 import { ContinueCard } from './ContinueCard';
 import styles from './DashboardPage.module.css';
@@ -19,6 +21,7 @@ const SETUP = [
 export function DashboardPage() {
   const { progress, saveFailed } = useProgress();
   const { slots } = useLibrary();
+  const session = suggestSession(progress);
   return (
     <>
       <PageHeader
@@ -33,6 +36,12 @@ export function DashboardPage() {
         </p>
       )}
       <ContinueCard progress={progress} />
+      {session && (
+        <p className={styles.practise}>
+          Ready to practise? <Link to={`/practice/${session.id}`}>{session.title}</Link> takes about{' '}
+          {session.minutes} minutes at your controller.
+        </p>
+      )}
 
       <section className={styles.section} aria-labelledby="modules-heading">
         <h2 id="modules-heading">Your {MODULES.length} modules</h2>

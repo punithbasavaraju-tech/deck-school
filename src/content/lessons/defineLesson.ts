@@ -60,6 +60,7 @@ export function defineLesson(number: string, draft: LessonDraft): LessonContent 
     listenFor: draft.hear,
     mistakes: draft.mistakes.map(([problem, fix]) => ({ problem, fix })),
     quiz: draft.quiz.map(([prompt, options, answer, explanation], index) => ({
+      kind: 'choice',
       id: `q-${key}-${String.fromCharCode(97 + index)}`,
       prompt,
       options,

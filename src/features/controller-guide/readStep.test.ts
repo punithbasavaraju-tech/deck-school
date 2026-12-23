@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONTROLS } from '../../content/controls';
 import { LESSON_CONTENT } from '../../content/lessons';
+import { findSession } from '../../content/sessions';
 import { STEP_PICTURES } from '../../content/stepPictures';
 import { findPart, frameFor, nearestPart, PARTS, WHOLE } from './layout';
 import { pictureSteps, readStep } from './readStep';
@@ -32,7 +33,11 @@ describe('step pictures', () => {
   it('only names steps and parts that exist, and each start matches once', () => {
     for (const [lessonId, entries] of Object.entries(STEP_PICTURES)) {
       const lesson = LESSON_CONTENT.find((content) => content.lessonId === lessonId);
-      const steps = [...(lesson?.demonstration.steps ?? []), ...(lesson?.practice.steps ?? [])];
+      const steps = [
+        ...(lesson?.demonstration.steps ?? []),
+        ...(lesson?.practice.steps ?? []),
+        ...(findSession(lessonId)?.steps ?? []),
+      ];
       for (const [start, chosen] of entries) {
         const matches = steps.filter((step) => step.startsWith(start)).length;
         expect(`${lessonId} "${start}" ${String(matches)}`).toBe(`${lessonId} "${start}" 1`);
