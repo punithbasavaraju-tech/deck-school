@@ -181,4 +181,4 @@ Decisions:
 - **One JavaScript file**, about 225 kB compressed. Splitting it would add loading steps and gain little once the app is saved on the device.
 - **The design mockups moved** from `public/design` to `docs/design`, so they are not put online with the app.
 
-Not tried yet: a real GitHub repository, a real phone, and a real controller.
+Online since 2026-12-23 at https://punithbasavaraju-tech.github.io/deck-school/. Not tried yet: a real phone and a real controller.

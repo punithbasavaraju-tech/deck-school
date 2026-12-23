@@ -52,5 +52,5 @@
 - [x] Four-track limit tested at service layer.
 - [x] Progress persistence tested.
 - [x] No secrets or personal audio files in Git.
-- [ ] GitHub Actions workflow runs quality gates. (Written, and its commands pass on a clean copy. Not yet run on GitHub.)
-- [ ] GitHub Pages deployment instructions verified. (Written. Needs a repository to try them.)
+- [x] GitHub Actions workflow runs quality gates.
+- [x] GitHub Pages deployment instructions verified.

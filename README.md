@@ -1,5 +1,7 @@
 # DECK SCHOOL — DJ Learning App
 
+**Open the app: https://punithbasavaraju-tech.github.io/deck-school/**
+
 A step-by-step learning companion for the **Hercules DJControl Inpulse 300 MK2** and **DJUCED Free Edition**.
 
 ## Product goal
