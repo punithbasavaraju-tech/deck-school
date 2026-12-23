@@ -29,7 +29,7 @@ describe('routes', () => {
     ['/learn/module-13', 'Page not found'],
     ['/lesson/lesson-1-99', 'Page not found'],
     ['/controller', 'Controller guide'],
-    ['/controller/deck-a-play', 'Controller guide'],
+    ['/controller/deck-a-play', 'Page not found'],
     ['/practice-library', 'Practice library'],
     ['/practice', 'Practice sessions'],
     ['/glossary', 'Glossary'],

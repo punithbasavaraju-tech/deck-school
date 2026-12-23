@@ -1,0 +1,45 @@
+.detail {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.group,
+.checked {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.does {
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+}
+
+.detail ul {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.detail .modes,
+.detail .lessons {
+  padding: 0;
+  list-style: none;
+}
+
+.shift > div {
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--color-line);
+}
+
+.shift dt {
+  font-weight: 700;
+}
+
+.shift dd {
+  color: var(--color-text-soft);
+}
+
+.lessons a {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}

@@ -28,14 +28,14 @@
 - [ ] Progress persists.
 
 ## Controller guide
-- [ ] Deck A/B controls explained.
-- [ ] Jog wheel platter and outer ring distinguished.
-- [ ] Tempo fader explained.
-- [ ] Beatmatch guide explained.
-- [ ] Gain, EQ, filter, channel fader and crossfader explained.
-- [ ] Cue and headphone monitoring explained.
-- [ ] All eight pad modes explained and version-checked.
-- [ ] Browser/load/assistant controls explained.
+- [x] Deck A/B controls explained.
+- [x] Jog wheel platter and outer ring distinguished.
+- [x] Tempo fader explained.
+- [x] Beatmatch guide explained.
+- [x] Gain, EQ, filter, channel fader and crossfader explained.
+- [x] Cue and headphone monitoring explained.
+- [x] All eight pad modes explained and version-checked.
+- [x] Browser/load/assistant controls explained.
 
 ## UX/accessibility
 - [ ] Responsive laptop/tablet/mobile.

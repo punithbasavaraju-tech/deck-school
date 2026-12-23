@@ -1,0 +1,17 @@
+.groups {
+  columns: 280px;
+  column-gap: var(--space-3);
+}
+
+.groups > div {
+  margin-bottom: var(--space-3);
+  break-inside: avoid;
+}
+
+.groups ul {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+  padding: 0;
+  list-style: none;
+}

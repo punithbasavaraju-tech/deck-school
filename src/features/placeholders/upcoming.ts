@@ -7,16 +7,6 @@ export interface UpcomingContent {
 
 /** Honest stand-ins for sections that later milestones build. Remove each as it ships. */
 export const UPCOMING = {
-  controller: {
-    title: 'Controller guide',
-    intro: 'Look up any control on the Inpulse 300 MK2 and learn when to use it.',
-    planned: [
-      'A labelled controller diagram',
-      'Search by control name',
-      'Links to related lessons',
-    ],
-    milestone: 4,
-  },
   practice: {
     title: 'Practice sessions',
     intro: 'Guided exercises to do in DJUCED, with a checklist you tick off yourself.',

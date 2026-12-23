@@ -1,19 +1,10 @@
 import { CircleCheck, Search } from 'lucide-react';
 import { useState } from 'react';
-import { ControllerDiagram } from './ControllerDiagram';
+import { DiagramPicker } from './DiagramPicker';
 import styles from './FindControlGame.module.css';
-import { type Box, findPart, type Part } from './layout';
+import { findPart, type Part } from './layout';
 import { targetsFor } from './targetsFor';
-
-const VIEWS = {
-  left: { name: 'Deck A', box: { x: -10, y: -14, w: 400, h: 620 } },
-  middle: { name: 'Mixer', box: { x: 370, y: -58, w: 260, h: 716 } },
-  right: { name: 'Deck B', box: { x: 602, y: -14, w: 400, h: 620 } },
-} satisfies Record<string, { name: string; box: Box }>;
-
-type View = keyof typeof VIEWS;
-
-const viewOf = (part: Part): View => (part.x < 380 ? 'left' : part.x > 620 ? 'right' : 'middle');
+import { type View, viewOf } from './views';
 
 interface Props {
   controlIds: readonly string[];
@@ -81,28 +72,13 @@ export function FindControlGame({ controlIds, limit = 5 }: Props) {
           Tap <strong>{target.name}</strong>
         </span>
       </p>
-      <div className={styles.views} role="group" aria-label="Part of the controller">
-        {(Object.keys(VIEWS) as View[]).map((key) => (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={shownView === key}
-            onClick={() => {
-              setView(key);
-            }}
-          >
-            {VIEWS[key].name}
-          </button>
-        ))}
-      </div>
-      <div className={styles.picture}>
-        <ControllerDiagram
-          frame={VIEWS[shownView].box}
-          highlights={found || showHint ? [{ partId: target.id }] : []}
-          description={`Drawing of ${VIEWS[shownView].name} on the controller. Tap a control to answer.`}
-          onPick={guess}
-        />
-      </div>
+      <DiagramPicker
+        view={shownView}
+        onView={setView}
+        highlights={found || showHint ? [{ partId: target.id }] : []}
+        hint="Tap a control to answer."
+        onPick={guess}
+      />
       <p role="status" className={styles.result}>
         {found && 'Yes, that is it.'}
         {miss && !showHint && `That is ${miss.name}. Try again.`}

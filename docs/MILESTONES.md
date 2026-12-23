@@ -115,3 +115,19 @@ Decisions:
 - **One thing plays at a time.** Starting an exercise stops the example, and the other way round.
 
 Checked by rendering all 126 versions: none is silent by accident, and only the three that teach distortion distort. Nobody has judged the music by ear yet.
+
+## Milestone 4: controller guide (awaiting approval)
+
+- **A drawing you can tap.** Every part of the MK2 drawing opens an answer: what it does, where it is, when to use it, how, what SHIFT changes, and the lessons that teach it.
+- **Search by name or by purpose**, such as "bass" or "headphones".
+- **All controls in eight groups**, with the eight pad modes explained one by one.
+- **"Test yourself"** reuses the find-it game with random controls.
+- **Lessons link to the guide** from their picture of the controller.
+
+Decisions:
+
+- **The guide is one page with an address for each control** (`/controller/filter`). Opening controls does not fill the browser history.
+- **USB, speaker output and headphone jack are grouped with headphone monitoring**, because CLAUDE.md names no group for them.
+- **Content lives in `src/content/controlGuide.ts`**, checked on 2026-12-23 against the Hercules MK2 manual and the DJUCED MK2 mapping.
+
+Uncertain, and said so in the guide: the two documents name the effect knobs differently, and disagree on the order of Toneplay pads 5 to 8. The guide has not been tried beside a real controller.

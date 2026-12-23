@@ -2,23 +2,24 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { ErrorBoundary } from '../ui/ErrorBoundary';
 import { PageError } from '../ui/PageError';
+import { pageOf } from '../../app/navigation';
 import styles from './AppShell.module.css';
 import { Brand } from './Brand';
 import { PhoneNavigation } from './PhoneNavigation';
 import { SidebarNavigation } from './SidebarNavigation';
 
 export function AppShell() {
-  const { pathname } = useLocation();
+  const page = pageOf(useLocation().pathname);
   const mainRef = useRef<HTMLElement>(null);
-  const shownPath = useRef(pathname);
+  const shownPath = useRef(page);
 
   // Move screen-reader and keyboard users to the new page, as a full page load would.
   useEffect(() => {
-    if (shownPath.current === pathname) return;
-    shownPath.current = pathname;
+    if (shownPath.current === page) return;
+    shownPath.current = page;
     window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });
-  }, [pathname]);
+  }, [page]);
 
   return (
     <div className={styles.shell}>
@@ -38,7 +39,7 @@ export function AppShell() {
         <Brand />
       </header>
       <main ref={mainRef} id="main-content" className={styles.main} tabIndex={-1}>
-        <ErrorBoundary key={pathname} fallback={(reset) => <PageError onRetry={reset} />}>
+        <ErrorBoundary key={page} fallback={(reset) => <PageError onRetry={reset} />}>
           <Outlet />
         </ErrorBoundary>
       </main>

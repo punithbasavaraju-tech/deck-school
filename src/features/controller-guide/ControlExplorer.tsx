@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { findControl } from '../../content/controls';
 import { ControllerDiagram } from './ControllerDiagram';
 import styles from './ControlExplorer.module.css';
@@ -58,6 +59,7 @@ export function ControlExplorer({ controls }: Props) {
           <p>
             <strong>{control.name}.</strong> {shown.note}
             <small>Where: {control.where}</small>
+            <Link to={`/controller/${control.id}`}>Open it in the controller guide</Link>
           </p>
         ) : (
           <p>

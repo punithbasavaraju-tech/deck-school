@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 import { AppShell } from '../components/layout/AppShell';
+import { ControllerGuidePage } from '../features/controller-guide/ControllerGuidePage';
 import { LearningPathPage } from '../features/curriculum/LearningPathPage';
 import { LessonPage } from '../features/lesson/LessonPage';
 import { ModulePage } from '../features/curriculum/ModulePage';
@@ -18,8 +19,7 @@ export function AppRoutes() {
         <Route path="learn" element={<LearningPathPage />} />
         <Route path="learn/:moduleId" element={<ModulePage />} />
         <Route path="lesson/:lessonId" element={<LessonPage />} />
-        <Route path="controller" element={<UpcomingPage {...UPCOMING.controller} />} />
-        <Route path="controller/:controlId" element={<UpcomingPage {...UPCOMING.controller} />} />
+        <Route path="controller/:controlId?" element={<ControllerGuidePage />} />
         <Route path="practice-library" element={<PracticeLibraryPage />} />
         <Route path="practice" element={<UpcomingPage {...UPCOMING.practice} />} />
         <Route path="glossary" element={<GlossaryPage />} />

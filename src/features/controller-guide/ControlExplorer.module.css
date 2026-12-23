@@ -53,3 +53,9 @@
   display: block;
   color: var(--color-text-soft);
 }
+
+.caption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}

@@ -87,3 +87,8 @@ export function isNavItemActive(item: NavItem, pathname: string): boolean {
   const segment = pathname.split('/')[1] ?? '';
   return segment === item.path.slice(1) || (item.alsoActiveFor?.includes(segment) ?? false);
 }
+
+/** The controls of the guide are one page with many addresses, so opening one keeps the reader's place. */
+export function pageOf(pathname: string): string {
+  return pathname.startsWith('/controller/') ? '/controller' : pathname;
+}
