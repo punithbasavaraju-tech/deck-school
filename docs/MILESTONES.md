@@ -13,7 +13,7 @@ Main risks:
 - MK2 control mappings and Free Edition limits must be checked against the official sources before any lesson or controller text is written (Milestones 3 and 4).
 - The four-track limit must hold in the data layer as well as the screen (Milestone 5).
 
-## Milestone 1: foundation (awaiting approval)
+## Milestone 1: foundation (approved 2026-12-23)
 
 Built: Vite, React and strict TypeScript; linting, formatting and tests; design tokens; all routes; navigation for laptop, tablet and phone; error screens; visible keyboard focus and a skip link. Sections that belong to later milestones say so instead of showing sample content.
 
@@ -27,3 +27,16 @@ Decisions:
 - **Fonts are bundled**, so the app makes no outside requests.
 
 Combining with the Drums app later: `AppRoutes` does not create its own router, so another React app can mount it beside its own routes. Nothing else has been built for this yet.
+
+## Milestone 2: learning dashboard (awaiting approval)
+
+Built: a dashboard with the lesson to continue, the one after it, overall progress, all 12 modules with their status and the four practice-track slots; a learning path page listing all 79 lessons; a page for each module; and progress saved in the browser.
+
+Lesson content, marking lessons complete (Milestone 3) and adding tracks (Milestone 5) are not built yet. Until then a learner's own progress moves only by opening lessons, and the track slots stay empty.
+
+Decisions:
+
+- **"Locked" is advice, not a barrier.** A module whose prerequisite is unfinished reads "Best after module 3" and can still be opened, following the CLAUDE.md rule against locking learners out unnecessarily.
+- **Module completion is worked out from lessons** and not saved separately, so the two can never disagree. This drops `completedModuleIds` from the architecture document's progress shape.
+- **No time estimates yet.** The curriculum document has none, so they arrive with the lesson content.
+- **Sample learners exist only in the review copy** (`tools/preview`). The release build has no sample progress.

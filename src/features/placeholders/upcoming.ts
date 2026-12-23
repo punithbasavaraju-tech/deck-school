@@ -11,18 +11,6 @@ const maxTracks = String(MAX_PRACTICE_TRACKS);
 
 /** Honest stand-ins for sections that later milestones build. Remove each as it ships. */
 export const UPCOMING = {
-  learn: {
-    title: 'Learning path',
-    intro: 'Twelve modules, in order, from your first look at the controller to your own DJ set.',
-    planned: ['All 12 modules with their status', 'Your current lesson and what to do next'],
-    milestone: 2,
-  },
-  module: {
-    title: 'Module',
-    intro: 'Each module covers one topic in short, separate lessons.',
-    planned: ['The lessons in this module', 'How long they take and what to do first'],
-    milestone: 3,
-  },
   lesson: {
     title: 'Lesson',
     intro: 'Each lesson teaches one skill, then has you practise it.',

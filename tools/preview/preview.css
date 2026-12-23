@@ -1,0 +1,23 @@
+.previewSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 6px 16px;
+  background: #f4f1eb;
+  color: #242424;
+  font-size: 0.875rem;
+}
+
+.previewSwitch select {
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid #6b6b6b;
+  border-radius: 8px;
+  background: #fff;
+  color: #242424;
+  color-scheme: light;
+  font: inherit;
+  font-size: 1rem;
+}

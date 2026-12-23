@@ -1,6 +1,9 @@
 import { Route, Routes } from 'react-router';
 import { AppShell } from '../components/layout/AppShell';
-import { HomePage } from '../features/home/HomePage';
+import { LearningPathPage } from '../features/curriculum/LearningPathPage';
+import { LessonPage } from '../features/curriculum/LessonPage';
+import { ModulePage } from '../features/curriculum/ModulePage';
+import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { NotFoundPage } from '../features/not-found/NotFoundPage';
 import { UpcomingPage } from '../features/placeholders/UpcomingPage';
 import { UPCOMING } from '../features/placeholders/upcoming';
@@ -9,10 +12,10 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route index element={<HomePage />} />
-        <Route path="learn" element={<UpcomingPage {...UPCOMING.learn} />} />
-        <Route path="learn/:moduleId" element={<UpcomingPage {...UPCOMING.module} />} />
-        <Route path="lesson/:lessonId" element={<UpcomingPage {...UPCOMING.lesson} />} />
+        <Route index element={<DashboardPage />} />
+        <Route path="learn" element={<LearningPathPage />} />
+        <Route path="learn/:moduleId" element={<ModulePage />} />
+        <Route path="lesson/:lessonId" element={<LessonPage />} />
         <Route path="controller" element={<UpcomingPage {...UPCOMING.controller} />} />
         <Route path="controller/:controlId" element={<UpcomingPage {...UPCOMING.controller} />} />
         <Route path="practice-library" element={<UpcomingPage {...UPCOMING.library} />} />
