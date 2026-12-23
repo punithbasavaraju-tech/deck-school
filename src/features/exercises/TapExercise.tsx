@@ -3,7 +3,7 @@ import styles from './Exercise.module.css';
 import { BeatLights, ExerciseFrame } from './ExerciseFrame';
 import { bpmFromTaps, judgeTap, type TapGoal } from './judge';
 import type { DeckSound } from './sound/Studio';
-import { clap, TRACK_BPM } from './sound/tracks';
+import { scratch, TRACK_BPM } from './sound/tracks';
 import { useStudio } from './useStudio';
 
 const SETTINGS: Record<TapGoal, { every: number; needed: number; button: string; reach: number }> =
@@ -61,7 +61,7 @@ export function TapExercise({ intro, goal, bpm = TRACK_BPM }: Props) {
         setHits(good ? hits + 1 : goal === 'phrase' ? hits : Math.max(0, hits - 1));
       }
       if (goal === 'scratch') {
-        made.play('scratch', scratchSound, { backwards: hits % 2 === 1, level: 0.8 });
+        made.play('scratch', scratch, { backwards: hits % 2 === 1, level: 0.8 });
       }
     });
   }
@@ -132,18 +132,6 @@ export function TapExercise({ intro, goal, bpm = TRACK_BPM }: Props) {
 /** A fingertip is judged when it lands. A keyboard press arrives as a click with no pointer. */
 const ignorePointer = (action: () => void) => (event: { detail: number }) => {
   if (event.detail === 0) action();
-};
-
-const scratchSound = () => {
-  const samples = new Float32Array(3300);
-  clap().forEach((value, index) => {
-    if (index < samples.length) samples[index] = value * 0.3;
-  });
-  let phase = 0;
-  return samples.map((value, index) => {
-    phase += (200 + 1500 * (index / 3300) ** 2) / 22050;
-    return (value + ((phase % 1) - 0.5) * 0.9) * Math.sin((Math.PI * index) / 3300);
-  });
 };
 
 function Timing({ offset, reach }: { offset: number | undefined; reach: number }) {

@@ -6,6 +6,7 @@ import { ModulePage } from '../features/curriculum/ModulePage';
 import { GlossaryPage } from '../features/glossary/GlossaryPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { NotFoundPage } from '../features/not-found/NotFoundPage';
+import { PracticeLibraryPage } from '../features/practice-library/PracticeLibraryPage';
 import { UpcomingPage } from '../features/placeholders/UpcomingPage';
 import { UPCOMING } from '../features/placeholders/upcoming';
 
@@ -19,7 +20,7 @@ export function AppRoutes() {
         <Route path="lesson/:lessonId" element={<LessonPage />} />
         <Route path="controller" element={<UpcomingPage {...UPCOMING.controller} />} />
         <Route path="controller/:controlId" element={<UpcomingPage {...UPCOMING.controller} />} />
-        <Route path="practice-library" element={<UpcomingPage {...UPCOMING.library} />} />
+        <Route path="practice-library" element={<PracticeLibraryPage />} />
         <Route path="practice" element={<UpcomingPage {...UPCOMING.practice} />} />
         <Route path="glossary" element={<GlossaryPage />} />
         <Route path="settings" element={<UpcomingPage {...UPCOMING.settings} />} />

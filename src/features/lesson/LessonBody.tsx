@@ -1,6 +1,7 @@
 import { Clock, Ear, ListMusic, TriangleAlert } from 'lucide-react';
 import { Link } from 'react-router';
 import { findExercise } from '../../content/exercises';
+import { findMixExample } from '../../content/mixExamples';
 import { findTerm } from '../../content/glossary';
 import { findLesson } from '../../content/modules';
 import { SOURCES, SOURCES_CHECKED } from '../../content/sources';
@@ -10,6 +11,7 @@ import { FindControlGame } from '../controller-guide/FindControlGame';
 import { DjucedScreen } from '../djuced-screen/DjucedScreen';
 import { readRegions } from '../djuced-screen/regions';
 import { Exercise } from '../exercises/Exercise';
+import { MixExample } from '../mix-example/MixExample';
 import { FinishLesson } from './FinishLesson';
 import styles from './LessonBody.module.css';
 import { LessonSection } from './LessonSection';
@@ -26,6 +28,7 @@ export function LessonBody({ content }: { content: LessonContent }) {
   const prerequisites = content.prerequisites.map(findLesson).filter((item) => item !== undefined);
   const sources = SOURCES.filter((source) => content.sourceIds.includes(source.id));
   const exercise = findExercise(content.lessonId);
+  const example = findMixExample(content.lessonId);
   return (
     <>
       <ul className={styles.facts}>
@@ -80,7 +83,14 @@ export function LessonBody({ content }: { content: LessonContent }) {
         </ul>
       </LessonSection>
 
-      <LessonSection step={4} title="See how it is done">
+      <LessonSection step={4} title="Hear and see how it is done">
+        {example && (
+          <>
+            <h3>Listen to it</h3>
+            <MixExample spec={example} />
+            <h3>Step by step</h3>
+          </>
+        )}
         <p>{content.demonstration.intro}</p>
         <StepPlayer lessonId={content.lessonId} steps={content.demonstration.steps} mode="watch" />
         {content.demonstration.video && (

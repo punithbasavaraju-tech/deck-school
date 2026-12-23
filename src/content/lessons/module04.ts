@@ -30,7 +30,8 @@ export const MODULE_04 = [
       'Do you like it? You will hear it a lot.',
     ],
     tracks: 4,
-    setup: 'Look through your own music or the free Hercules tracks.',
+    setup:
+      'Use the four DECK SCHOOL tracks, which fit together. You can also look through your own music or the free Hercules tracks.',
     links: [DJREADY],
     steps: [
       'Pick six to eight possible tracks.',

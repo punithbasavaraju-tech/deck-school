@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { takeSound } from './sound/oneAtATime';
 import { soundIsAvailable, Studio } from './sound/Studio';
 
 /**
@@ -20,6 +21,9 @@ export function useStudio<Rig>(
   useEffect(() => {
     if (!running) return;
     let request = 0;
+    const release = takeSound(() => {
+      setRunning(false);
+    });
     const loop = () => {
       if (current.current) frame.current(current.current.rig, current.current.studio);
       request = requestAnimationFrame(loop);
@@ -30,6 +34,7 @@ export function useStudio<Rig>(
     };
     document.addEventListener('visibilitychange', hide);
     return () => {
+      release();
       cancelAnimationFrame(request);
       document.removeEventListener('visibilitychange', hide);
       current.current?.studio.close();

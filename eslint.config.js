@@ -22,6 +22,12 @@ export default defineConfig([
     },
   },
   {
+    // Sample loops stay inside their arrays, and a check on every sample would hide the maths.
+    files: ['tools/tracks/*.ts'],
+    languageOptions: { globals: globals.node },
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  {
     files: ['**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },

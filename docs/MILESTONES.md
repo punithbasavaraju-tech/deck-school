@@ -100,3 +100,18 @@ Limits:
 - The sound has been checked for running and reacting, not judged by ear.
 - The DJUCED drawing is simplified, so positions can differ from the real window.
 - Wireless headphones delay the sound. The timing exercises say so.
+
+## Milestone 3, part 4: four course tracks and mixing examples (awaiting approval)
+
+Asked for at review: decide on four tracks, load them, and use them for audio examples in every topic.
+
+- **Four original tracks**, composed in code by `tools/tracks` (`npm run tracks`, needs ffmpeg): Soft Morning (120 BPM), Side Street (122), Night Bus (124) and Main Room (126). All share one structure of 112 bars, and are in tune with each other once their speeds match.
+- **They fill the four library slots.** Adding and replacing tracks is still Milestone 5.
+- **A mixing example in every lesson** (`src/content/mixExamples.ts`), 126 versions in all. Many compare a good result with a mistake. The tracks are mixed live in the browser, and the waveforms, knobs and faders show what is happening.
+
+Decisions:
+
+- **The small mono copies in `src/content/tracks` are committed**, as an exception to the rule against audio files. That rule protects personal and licensed music, and these belong to the project. Full-quality stereo copies are made on request and are not committed.
+- **One thing plays at a time.** Starting an exercise stops the example, and the other way round.
+
+Checked by rendering all 126 versions: none is silent by accident, and only the three that teach distortion distort. Nobody has judged the music by ear yet.

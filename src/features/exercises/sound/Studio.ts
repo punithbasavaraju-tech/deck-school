@@ -83,6 +83,12 @@ export interface Tone {
 export const eqDecibels = (position: number) =>
   position < 0.5 ? -40 * (1 - position * 2) : 12 * (position * 2 - 1);
 
+/** The filter knob: dull to the left, thin to the right, untouched in the centre. */
+export const filterEdges = (position: number) => ({
+  lowPass: position < 0.48 ? 150 * 73 ** (position * 2) : 20000,
+  highPass: position > 0.52 ? 30 * 150 ** (position * 2 - 1) : 10,
+});
+
 /** One deck: a looping track with the mixer controls of its channel. */
 export class DeckSound {
   readonly meter: AnalyserNode;
@@ -199,8 +205,9 @@ export class DeckSound {
     set(this.#high.gain, eqDecibels(tone.high));
     set(this.#mid.gain, eqDecibels(tone.mid));
     set(this.#low.gain, eqDecibels(tone.low));
-    set(this.#lowPass.frequency, tone.filter < 0.48 ? 150 * 73 ** (tone.filter * 2) : 11000);
-    set(this.#highPass.frequency, tone.filter > 0.52 ? 30 * 150 ** (tone.filter * 2 - 1) : 10);
+    const { lowPass, highPass } = filterEdges(tone.filter);
+    set(this.#lowPass.frequency, lowPass);
+    set(this.#highPass.frequency, highPass);
     set(this.output.gain, tone.volume);
   }
 }

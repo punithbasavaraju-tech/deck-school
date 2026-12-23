@@ -46,6 +46,19 @@ const tone = (frequency: number, seconds: number, fade: number, overtones: numbe
   });
 export const lead = (semitones: number) => tone(note(semitones), 0.32, 7, 5);
 
+/** A record pushed forward under the needle. */
+export const scratch = () => {
+  const samples = new Float32Array(3300);
+  clap().forEach((value, index) => {
+    if (index < samples.length) samples[index] = value * 0.3;
+  });
+  let phase = 0;
+  return samples.map((value, index) => {
+    phase += (200 + 1500 * (index / 3300) ** 2) / 22050;
+    return (value + ((phase % 1) - 0.5) * 0.9) * Math.sin((Math.PI * index) / 3300);
+  });
+};
+
 const TUNES = {
   warm: { bass: [-33, -33, -30, -28], lead: [-9, -6, -2, 3], bassBeats: [0.5, 1.5, 2.5, 3.5] },
   bright: { bass: [-36, -31, -36, -34], lead: [3, 7, 0, 10], bassBeats: [0, 0.75, 1.5, 2.75] },

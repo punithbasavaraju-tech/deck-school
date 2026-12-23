@@ -1,13 +1,9 @@
-import { MAX_PRACTICE_TRACKS } from '../../config/product';
-
 export interface UpcomingContent {
   title: string;
   intro: string;
   planned: readonly string[];
   milestone: number;
 }
-
-const maxTracks = String(MAX_PRACTICE_TRACKS);
 
 /** Honest stand-ins for sections that later milestones build. Remove each as it ships. */
 export const UPCOMING = {
@@ -20,16 +16,6 @@ export const UPCOMING = {
       'Links to related lessons',
     ],
     milestone: 4,
-  },
-  library: {
-    title: 'Practice library',
-    intro: `Keep a small set of up to ${maxTracks} tracks to practise with.`,
-    planned: [
-      `${maxTracks} track slots, and never more than ${maxTracks}`,
-      'Add, replace and remove your own audio files',
-      'Files stay on your device and are never uploaded',
-    ],
-    milestone: 5,
   },
   practice: {
     title: 'Practice sessions',

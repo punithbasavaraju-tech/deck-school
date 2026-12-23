@@ -37,7 +37,7 @@ describe('lesson page', () => {
       'Step 1 Learn the idea',
       'Step 2 Find it on your controller',
       'Step 3 Find it in DJUCED',
-      'Step 4 See how it is done',
+      'Step 4 Hear and see how it is done',
       'Step 5 Practise',
       'Step 6 Check what you know',
       'Step 7 Finish the lesson',
@@ -106,7 +106,7 @@ describe('lesson page', () => {
 
   it('shows each step with a picture of the control to use', async () => {
     const { user } = renderLesson('lesson-7-1');
-    const step = main().getByRole('region', { name: /See how it is done/ });
+    const step = main().getByRole('region', { name: /see how it is done/ });
     expect(within(step).getByText(/Step 1 of/)).toBeInTheDocument();
     expect(within(step).getByRole('img', { name: /Drawing of/ })).toBeInTheDocument();
     await user.click(within(step).getByRole('button', { name: 'Next' }));

@@ -2,6 +2,7 @@ import { PageHeader } from '../../components/ui/PageHeader';
 import { MAX_PRACTICE_TRACKS, PRODUCT } from '../../config/product';
 import { MODULES } from '../../content/modules';
 import { ModuleCard } from '../curriculum/ModuleCard';
+import { COURSE_TRACKS } from '../../content/tracks';
 import { LibraryStatus } from '../practice-library/LibraryStatus';
 import { useProgress } from '../progress/progressContext';
 import { ContinueCard } from './ContinueCard';
@@ -14,6 +15,8 @@ const SETUP = [
   { term: 'Computer', detail: PRODUCT.computer },
   { term: 'Practice tracks', detail: `Up to ${String(MAX_PRACTICE_TRACKS)} at a time` },
 ];
+
+const LOADED = COURSE_TRACKS.map(({ id, title }) => ({ id, displayName: title }));
 
 export function DashboardPage() {
   const { progress, saveFailed } = useProgress();
@@ -48,7 +51,7 @@ export function DashboardPage() {
 
       <div className={styles.section}>
         {/* Milestone 5 connects the saved tracks here. */}
-        <LibraryStatus tracks={[]} />
+        <LibraryStatus tracks={LOADED} />
       </div>
 
       <section className={styles.section} aria-labelledby="setup-heading">
