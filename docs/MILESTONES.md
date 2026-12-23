@@ -116,7 +116,7 @@ Decisions:
 
 Checked by rendering all 126 versions: none is silent by accident, and only the three that teach distortion distort. Nobody has judged the music by ear yet.
 
-## Milestone 4: controller guide (awaiting approval)
+## Milestone 4: controller guide (approved 2026-12-23)
 
 - **A drawing you can tap.** Every part of the MK2 drawing opens an answer: what it does, where it is, when to use it, how, what SHIFT changes, and the lessons that teach it.
 - **Search by name or by purpose**, such as "bass" or "headphones".
