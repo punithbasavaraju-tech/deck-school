@@ -1,0 +1,17 @@
+.brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25em;
+  min-height: var(--tap-target);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.school {
+  color: var(--color-accent);
+}

@@ -1,0 +1,59 @@
+.shell {
+  min-height: 100dvh;
+}
+
+.skipLink {
+  position: fixed;
+  top: var(--space-1);
+  left: var(--space-1);
+  z-index: 20;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.skipLink:not(:focus) {
+  transform: translateY(-200%);
+}
+
+.topBar {
+  padding: var(--space-1) var(--space-2);
+}
+
+.main {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--space-5));
+  padding: var(--space-2) var(--space-2) calc(var(--phone-bar-height) + var(--space-4));
+}
+
+/* Focus lands here only by script, to announce a new page. */
+.main:focus {
+  outline: none;
+}
+
+@media (min-width: 700px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .topBar {
+    display: none;
+  }
+
+  .main {
+    padding: var(--space-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  .main {
+    padding: var(--space-5);
+  }
+}

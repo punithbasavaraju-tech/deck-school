@@ -1,0 +1,25 @@
+.message {
+  max-width: 60ch;
+}
+
+.message > p,
+.fullPage > p {
+  margin-block: var(--space-2) var(--space-3);
+  color: var(--color-text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fullPage {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  max-width: 60ch;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: var(--space-3);
+}

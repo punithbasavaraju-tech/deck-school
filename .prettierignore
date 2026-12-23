@@ -1,0 +1,11 @@
+dist/
+preview-dist/
+package-lock.json
+# Starter-pack documents keep their original formatting
+CLAUDE.md
+docs/PRD.md
+docs/CURRICULUM.md
+docs/ARCHITECTURE.md
+docs/DESIGN_SYSTEM.md
+docs/ACCEPTANCE_CRITERIA.md
+docs/CONTENT_SOURCES.md

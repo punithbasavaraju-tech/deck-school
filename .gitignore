@@ -1,5 +1,17 @@
 node_modules/
 dist/
+preview-dist/
+coverage/
 .env*
 *.log
 .DS_Store
+
+# Never commit personal audio
+*.mp3
+*.wav
+*.flac
+*.aac
+*.m4a
+*.ogg
+*.aif
+*.aiff

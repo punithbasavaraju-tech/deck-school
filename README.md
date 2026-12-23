@@ -1,4 +1,3 @@
-
 # DECK SCHOOL — DJ Learning App
 
 A step-by-step learning companion for the **Hercules DJControl Inpulse 300 MK2** and **DJUCED Free Edition**.
@@ -7,7 +6,7 @@ A step-by-step learning companion for the **Hercules DJControl Inpulse 300 MK2**
 
 Teach a complete beginner to understand DJ fundamentals and confidently perform a coherent two-deck mix, using no more than **four practice tracks** at a time.
 
-This repository is a product brief, design reference, curriculum specification, and starter scaffold for implementation with Claude.
+The app is built in milestones. Milestone 1, the foundation, is in place; lessons and the practice library come later.
 
 ## Read these files first
 
@@ -32,11 +31,21 @@ This repository is a product brief, design reference, curriculum specification, 
 - Desktop-first responsive web app; usable on tablet and mobile.
 - GitHub-ready, typed, tested, accessible, documented.
 
-## Quick start (after implementation)
+## Quick start
+
+Requires Node.js 22.12 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-The initial scaffold is intentionally minimal. Claude should implement the product incrementally according to `CLAUDE.md`.
+| Command                 | What it does                                      |
+| ----------------------- | ------------------------------------------------- |
+| `npm run dev`           | Start the app for development                     |
+| `npm run check`         | Run formatting, lint, type, test and build checks |
+| `npm run build`         | Create the release build in `dist/`               |
+| `npm run preview`       | Serve the release build locally                   |
+| `npm run build:preview` | Create a hosted review copy in `preview-dist/`    |
+
+Progress and decisions are recorded in `docs/MILESTONES.md`.
