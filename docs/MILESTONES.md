@@ -166,7 +166,7 @@ Decisions:
 
 Not tried beside a real controller.
 
-## Milestone 7: polish and release (awaiting approval)
+## Milestone 7: polish and release (approved 2026-12-23)
 
 - **Works without internet** after the first visit, and can be installed with its own icon. Settings can save the four course tracks ahead of time.
 - **Updates wait for the learner.** A notice offers the new version, so a lesson is never interrupted.
