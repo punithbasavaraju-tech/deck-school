@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#151515"/>
+<rect width="240" height="900" fill="#1D1D1D"/>
+<text x="32" y="60" fill="#F7F4EE" font-family="Arial" font-size="28" font-weight="700">DECK</text>
+<text x="32" y="92" fill="#E58A4B" font-family="Arial" font-size="28" font-weight="700">SCHOOL</text>
+<text x="32" y="145" fill="#999" font-family="Arial" font-size="12">DJ LEARNING ACADEMY</text>
+<rect x="18" y="190" width="204" height="54" rx="12" fill="#33302D"/>
+<text x="42" y="224" fill="#E58A4B" font-family="Arial" font-size="17">Dashboard</text>
+<text x="280" y="55" fill="#E58A4B" font-family="Arial" font-size="13" font-weight="700">YOUR DJ JOURNEY</text>
+<text x="280" y="105" fill="#F7F4EE" font-family="Arial" font-size="34" font-weight="700">Good evening. Ready to mix?</text>
+<text x="280" y="140" fill="#A8A8A8" font-family="Arial" font-size="17">Build real DJ skills, one practical lesson at a time.</text>
+<rect x="280" y="180" width="1120" height="210" rx="20" fill="#242424" stroke="#393939"/>
+<rect x="305" y="205" width="205" height="160" rx="15" fill="#342820"/>
+<text x="335" y="245" fill="#D99A6B" font-family="Arial" font-size="13">MODULE</text>
+<text x="335" y="315" fill="#F7F4EE" font-family="Arial" font-size="58" font-weight="700">06</text>
+<text x="335" y="350" fill="#D99A6B" font-family="Arial" font-size="12">BEATMATCHING</text>
+<text x="545" y="235" fill="#E58A4B" font-family="Arial" font-size="12" font-weight="700">CONTINUE LEARNING</text>
+<text x="545" y="278" fill="#F7F4EE" font-family="Arial" font-size="27" font-weight="700">Manual beatmatching</text>
+<text x="545" y="315" fill="#B8B8B8" font-family="Arial" font-size="16">Match tempo, then align the beats using your jog wheels.</text>
+<rect x="545" y="335" width="210" height="38" rx="9" fill="#E58A4B"/>
+<text x="570" y="360" fill="#151515" font-family="Arial" font-size="13" font-weight="700">RESUME LESSON →</text>
+<text x="280" y="450" fill="#E58A4B" font-family="Arial" font-size="13" font-weight="700">YOUR LEARNING PATH</text>
+<text x="280" y="485" fill="#F7F4EE" font-family="Arial" font-size="22" font-weight="700">12 modules · Beginner to confident DJ</text>
+<rect x="280" y="520" width="540" height="140" rx="15" fill="#222" stroke="#383838"/><text x="304" y="563" fill="#F7F4EE" font-family="Arial" font-size="19" font-weight="700">Know your equipment</text><text x="304" y="598" fill="#A7A7A7" font-family="Arial" font-size="14">Identify every important control</text><rect x="850" y="520" width="540" height="140" rx="15" fill="#222" stroke="#383838"/><text x="874" y="563" fill="#F7F4EE" font-family="Arial" font-size="19" font-weight="700">DJUCED fundamentals</text><text x="874" y="598" fill="#A7A7A7" font-family="Arial" font-size="14">Navigate decks, browser and waveforms</text><rect x="280" y="685" width="540" height="140" rx="15" fill="#222" stroke="#383838"/><text x="304" y="728" fill="#F7F4EE" font-family="Arial" font-size="19" font-weight="700">Music fundamentals</text><text x="304" y="763" fill="#A7A7A7" font-family="Arial" font-size="14">Beats, bars, BPM and phrases</text><rect x="850" y="685" width="540" height="140" rx="15" fill="#222" stroke="#383838"/><text x="874" y="728" fill="#F7F4EE" font-family="Arial" font-size="19" font-weight="700">Prepare your music</text><text x="874" y="763" fill="#A7A7A7" font-family="Arial" font-size="14">Build your four-track practice library</text></svg>

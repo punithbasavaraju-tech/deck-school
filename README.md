@@ -1,0 +1,42 @@
+
+# DECK SCHOOL — DJ Learning App
+
+A step-by-step learning companion for the **Hercules DJControl Inpulse 300 MK2** and **DJUCED Free Edition**.
+
+## Product goal
+
+Teach a complete beginner to understand DJ fundamentals and confidently perform a coherent two-deck mix, using no more than **four practice tracks** at a time.
+
+This repository is a product brief, design reference, curriculum specification, and starter scaffold for implementation with Claude.
+
+## Read these files first
+
+1. `CLAUDE.md` — mandatory build instructions and working method.
+2. `docs/PRD.md` — product requirements and scope.
+3. `docs/CURRICULUM.md` — the 12-module learning programme.
+4. `docs/ARCHITECTURE.md` — recommended technical design.
+5. `docs/DESIGN_SYSTEM.md` — visual language and components.
+6. `docs/ACCEPTANCE_CRITERIA.md` — definition of done.
+7. `docs/CONTENT_SOURCES.md` — authoritative controller/software references.
+
+## Non-negotiable product constraints
+
+- Target hardware: Hercules DJControl Inpulse 300 MK2.
+- Target software: DJUCED Free Edition. Verify lesson details against the current DJUCED version and official documentation.
+- Practice library: **maximum four active tracks**. Enforce this in the UI and data layer.
+- Beginner-first: explain jargon before using it.
+- Lessons are separate, ordered topics with clear prerequisites.
+- Teach manual skills. Do not make Sync the default answer to beatmatching.
+- Do not bundle copyrighted music. Users import their own legally obtained files or use official royalty-free DJReady Tracks.
+- The app is a learning companion. Do not claim it controls DJUCED or reads controller state unless a separately tested integration is implemented.
+- Desktop-first responsive web app; usable on tablet and mobile.
+- GitHub-ready, typed, tested, accessible, documented.
+
+## Quick start (after implementation)
+
+```bash
+npm install
+npm run dev
+```
+
+The initial scaffold is intentionally minimal. Claude should implement the product incrementally according to `CLAUDE.md`.
