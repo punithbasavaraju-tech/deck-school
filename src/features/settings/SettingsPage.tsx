@@ -6,6 +6,7 @@ import { SOURCES, SOURCES_CHECKED } from '../../content/sources';
 import { useLibrary } from '../practice-library/libraryContext';
 import { EMPTY_PROGRESS } from '../progress/progress';
 import { useProgress } from '../progress/progressContext';
+import { OfflineMusic } from '../offline/OfflineMusic';
 import { ConfirmButton } from './ConfirmButton';
 import { MoveProgress } from './MoveProgress';
 import styles from './SettingsPage.module.css';
@@ -14,6 +15,9 @@ export function SettingsPage() {
   const id = useId();
   const { progress, replaceProgress } = useProgress();
   const { slots, restoreCourseTrack } = useLibrary();
+  // Only true where the offline worker runs, so not in development or in review copies.
+  const canWorkOffline =
+    'serviceWorker' in navigator && navigator.serviceWorker.controller !== null;
   const [done, setDone] = useState<string>();
   const completed = progress.completedLessonIds.length;
   const own = (slots ?? []).flatMap(({ kind }, index) => (kind === 'own' ? [index] : []));
@@ -55,6 +59,17 @@ export function SettingsPage() {
         <h2 id={`${id}-move`}>Move to another device</h2>
         <MoveProgress />
       </section>
+
+      {canWorkOffline && (
+        <section className={styles.section} aria-labelledby={`${id}-offline`}>
+          <h2 id={`${id}-offline`}>Use it without internet</h2>
+          <p>
+            The lessons open without internet after your first visit. To get an app icon, open your
+            browser menu and choose Install or Add to Home screen.
+          </p>
+          <OfflineMusic />
+        </section>
+      )}
 
       <section className={styles.section} aria-labelledby={`${id}-clear`}>
         <h2 id={`${id}-clear`}>Start again</h2>

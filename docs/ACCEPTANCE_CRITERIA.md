@@ -2,11 +2,11 @@
 # Acceptance Criteria and QA Checklist
 
 ## Product scope
-- [ ] Clearly states target hardware: Hercules DJControl Inpulse 300 MK2.
-- [ ] Clearly states target software: DJUCED Free Edition.
-- [ ] Does not confuse original Inpulse 300 with MK2.
-- [ ] Does not claim direct DJUCED/controller integration in V1.
-- [ ] No bundled copyrighted music.
+- [x] Clearly states target hardware: Hercules DJControl Inpulse 300 MK2.
+- [x] Clearly states target software: DJUCED Free Edition.
+- [x] Does not confuse original Inpulse 300 with MK2.
+- [x] Does not claim direct DJUCED/controller integration in V1.
+- [x] No bundled copyrighted music.
 
 ## Four-track practice library
 - [x] Exactly four visible track slots.
@@ -19,11 +19,11 @@
 - [x] Unsupported formats and storage failures are explained.
 
 ## Curriculum
-- [ ] 12 modules appear in the defined order.
-- [ ] Each module has separate lessons.
-- [ ] Every lesson contains objective, duration, steps, practice and completion check.
-- [ ] Controller references are MK2-specific.
-- [ ] DJUCED edition/version caveats are visible where relevant.
+- [x] 12 modules appear in the defined order.
+- [x] Each module has separate lessons.
+- [x] Every lesson contains objective, duration, steps, practice and completion check.
+- [x] Controller references are MK2-specific.
+- [x] DJUCED edition/version caveats are visible where relevant.
 - [x] Learner can retry lessons and quizzes.
 - [x] Progress persists.
 
@@ -38,19 +38,19 @@
 - [x] Browser/load/assistant controls explained.
 
 ## UX/accessibility
-- [ ] Responsive laptop/tablet/mobile.
-- [ ] Keyboard navigation works.
-- [ ] Visible focus states.
-- [ ] Contrast meets WCAG AA where practical.
-- [ ] Reduced motion supported.
-- [ ] No autoplay.
-- [ ] Empty/error/loading states included.
+- [x] Responsive laptop/tablet/mobile.
+- [x] Keyboard navigation works.
+- [x] Visible focus states.
+- [x] Contrast meets WCAG AA where practical.
+- [x] Reduced motion supported.
+- [x] No autoplay.
+- [x] Empty/error/loading states included.
 
 ## Engineering
-- [ ] TypeScript strict mode.
-- [ ] Lint, typecheck, tests and build pass.
+- [x] TypeScript strict mode.
+- [x] Lint, typecheck, tests and build pass.
 - [x] Four-track limit tested at service layer.
 - [x] Progress persistence tested.
-- [ ] No secrets or personal audio files in Git.
-- [ ] GitHub Actions workflow runs quality gates.
-- [ ] GitHub Pages deployment instructions verified.
+- [x] No secrets or personal audio files in Git.
+- [ ] GitHub Actions workflow runs quality gates. (Written, and its commands pass on a clean copy. Not yet run on GitHub.)
+- [ ] GitHub Pages deployment instructions verified. (Written. Needs a repository to try them.)

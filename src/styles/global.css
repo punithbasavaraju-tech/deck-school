@@ -59,6 +59,13 @@ a {
   color: var(--color-accent);
 }
 
+/* Keeps a control reached by keyboard clear of the phone's bottom bar. */
+@media (max-width: 699px) {
+  html {
+    scroll-padding-bottom: calc(var(--phone-bar-height) + var(--space-3));
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;

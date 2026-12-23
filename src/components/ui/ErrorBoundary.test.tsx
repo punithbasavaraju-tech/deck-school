@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { EMPTY_PROGRESS } from '../../features/progress/progress';
+import { ProgressProvider } from '../../features/progress/ProgressProvider';
 import { AppShell } from '../layout/AppShell';
 
 let shouldFail = true;
@@ -14,12 +16,14 @@ function FragilePage() {
 function renderBrokenPage() {
   render(
     <MemoryRouter initialEntries={['/learn']}>
-      <Routes>
-        <Route element={<AppShell />}>
-          <Route path="learn" element={<FragilePage />} />
-          <Route path="*" element={<Link to="/learn">Working page</Link>} />
-        </Route>
-      </Routes>
+      <ProgressProvider storage={{ load: () => EMPTY_PROGRESS, save: () => true }}>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route path="learn" element={<FragilePage />} />
+            <Route path="*" element={<Link to="/learn">Working page</Link>} />
+          </Route>
+        </Routes>
+      </ProgressProvider>
     </MemoryRouter>,
   );
   return userEvent.setup();

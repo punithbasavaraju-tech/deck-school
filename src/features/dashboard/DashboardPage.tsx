@@ -19,7 +19,7 @@ const SETUP = [
 ];
 
 export function DashboardPage() {
-  const { progress, saveFailed } = useProgress();
+  const { progress } = useProgress();
   const { slots } = useLibrary();
   const session = suggestSession(progress);
   return (
@@ -29,12 +29,6 @@ export function DashboardPage() {
         tabTitle="Dashboard"
         intro={PRODUCT.tagline}
       />
-      {saveFailed && (
-        <p className={styles.warning} role="status">
-          Your browser is not letting DECK SCHOOL save. Your place will be lost when you close this
-          page. A private window or full storage can cause this.
-        </p>
-      )}
       <ContinueCard progress={progress} />
       {session && (
         <p className={styles.practise}>

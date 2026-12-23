@@ -111,5 +111,5 @@ For the first version:
 
 ## Reference mockups
 
-- `../public/design/dashboard-mockup.png`
-- `../public/design/dashboard-wireframe.svg`
+- `design/dashboard-mockup.png`
+- `design/dashboard-wireframe.svg`

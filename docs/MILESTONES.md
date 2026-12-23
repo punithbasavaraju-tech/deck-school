@@ -165,3 +165,20 @@ Decisions:
 - **Old saved progress still loads.** The new fields are optional, and damaged ones are dropped.
 
 Not tried beside a real controller.
+
+## Milestone 7: polish and release (awaiting approval)
+
+- **Works without internet** after the first visit, and can be installed with its own icon. Settings can save the four course tracks ahead of time.
+- **Updates wait for the learner.** A notice offers the new version, so a lesson is never interrupted.
+- **Clear states**: a message while the app opens, one when JavaScript is off, and the "cannot save" warning now shows on every page.
+- **Keyboard**: controls no longer hide behind the phone's bottom bar when reached with Tab.
+- **Release**: a workflow that checks and deploys (`.github/workflows/deploy.yml`) and the steps in `docs/DEPLOYMENT.md`.
+
+Decisions:
+
+- **The offline worker is our own small file** (`tools/offline`), not a plugin, because it only needs a list of files and two caches.
+- **Music is not downloaded on the first visit.** It is 9 MB, so it is saved when first played or when asked.
+- **One JavaScript file**, about 225 kB compressed. Splitting it would add loading steps and gain little once the app is saved on the device.
+- **The design mockups moved** from `public/design` to `docs/design`, so they are not put online with the app.
+
+Not tried yet: a real GitHub repository, a real phone, and a real controller.

@@ -22,6 +22,7 @@
     "vite.config.ts",
     "tools/preview/vite.config.ts",
     "tools/tracks/*.ts",
+    "tools/offline/*.ts",
     "eslint.config.js"
   ]
 }

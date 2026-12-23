@@ -6,7 +6,7 @@ A step-by-step learning companion for the **Hercules DJControl Inpulse 300 MK2**
 
 Teach a complete beginner to understand DJ fundamentals and confidently perform a coherent two-deck mix, using no more than **four practice tracks** at a time.
 
-The app is built in milestones. The foundation, the learning dashboard, all 79 lessons with pictures, mixing examples you can hear and on-screen exercises, the controller guide, the glossary, a practice library for your own tracks, guided practice sessions and settings are in place; polish and release come last.
+The app was built in milestones. The foundation, the learning dashboard, all 79 lessons with pictures, mixing examples you can hear and on-screen exercises, the controller guide, the glossary, a practice library for your own tracks, guided practice sessions, settings and offline use are in place.
 
 ## Read these files first
 
@@ -48,4 +48,4 @@ npm run dev
 | `npm run preview`       | Serve the release build locally                   |
 | `npm run build:preview` | Create a hosted review copy in `preview-dist/`    |
 
-Progress and decisions are recorded in `docs/MILESTONES.md`.
+Progress and decisions are recorded in `docs/MILESTONES.md`. To put the app online, follow `docs/DEPLOYMENT.md`.

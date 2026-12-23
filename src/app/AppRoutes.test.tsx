@@ -109,14 +109,9 @@ describe('dashboard', () => {
     );
   });
 
-  it('warns when the browser refuses to save', async () => {
-    const user = renderAt('/lesson/lesson-1-1', EMPTY_PROGRESS, false);
-    await user.click(
-      within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', {
-        name: /Dashboard/,
-      }),
-    );
-    expect(main().getByRole('status')).toHaveTextContent('not letting DECK SCHOOL save');
+  it('warns when the browser refuses to save', () => {
+    renderAt('/lesson/lesson-1-1', EMPTY_PROGRESS, false);
+    expect(main().getByText(/not letting DECK SCHOOL save/)).toBeInTheDocument();
   });
 
   it('states the target setup, the track limit and what the app cannot do', () => {

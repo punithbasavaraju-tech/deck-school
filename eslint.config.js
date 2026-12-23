@@ -32,5 +32,9 @@ export default defineConfig([
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
   },
+  {
+    files: ['tools/offline/worker.js'],
+    languageOptions: { globals: globals.serviceworker },
+  },
   prettier,
 ]);

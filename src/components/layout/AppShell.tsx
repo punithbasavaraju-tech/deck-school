@@ -5,6 +5,7 @@ import { PageError } from '../ui/PageError';
 import { pageOf } from '../../app/navigation';
 import styles from './AppShell.module.css';
 import { Brand } from './Brand';
+import { Notices } from './Notices';
 import { PhoneNavigation } from './PhoneNavigation';
 import { SidebarNavigation } from './SidebarNavigation';
 
@@ -39,6 +40,7 @@ export function AppShell() {
         <Brand />
       </header>
       <main ref={mainRef} id="main-content" className={styles.main} tabIndex={-1}>
+        <Notices />
         <ErrorBoundary key={page} fallback={(reset) => <PageError onRetry={reset} />}>
           <Outlet />
         </ErrorBoundary>
