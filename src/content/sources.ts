@@ -43,4 +43,19 @@ export const SOURCES: readonly Source[] = [
     title: 'Hercules: Inpulse 300 MK2 product page',
     url: 'https://www.hercules.com/en/product/djcontrol-inpulse-300-mk2/',
   },
+  {
+    id: 'djuced-library',
+    title: 'DJUCED: managing your music library',
+    url: 'https://www.djuced.com/kb/managing-your-djuced-music-library/',
+  },
+  {
+    id: 'djuced-tutorials',
+    title: 'DJUCED: official video tutorials',
+    url: 'https://www.djuced.com/tutorials/',
+  },
+  {
+    id: 'djready',
+    title: 'Hercules: DJReady Tracks',
+    url: 'https://www.hercules.com/en-us/music/the-hercules-djready-tracks/',
+  },
 ];

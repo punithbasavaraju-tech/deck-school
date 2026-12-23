@@ -1,12 +1,10 @@
 import type { LessonContent } from '../../types/lesson';
+import { EDITION_NOTE } from './defineLesson';
 
 const EQ_VIDEO = {
   label: 'Watch "EQ and filters" on the official Hercules video page',
   url: 'https://www.hercules.com/en/djcontrol-inpulse-300-mk2-dj-academy/',
 };
-
-const EDITION_NOTE =
-  'Written for DJUCED 6.9 and the Inpulse 300 MK2. DJUCED calls its free version simply "DJUCED"; DJUCED PRO is a paid extra that this course does not need.';
 
 export const MODULE_01: readonly LessonContent[] = [
   {
@@ -528,7 +526,7 @@ export const MODULE_01: readonly LessonContent[] = [
         'Download DJUCED from its official page and install it. You need to sign in with a free account.',
         'With the speakers off, connect them to the speaker output on the back of the controller.',
         'Plug your headphones into the front.',
-        'Connect the controller to the laptop with its USB cable, then open DJUCED.',
+        'Plug the USB cable into the back of the controller and into the laptop, then open DJUCED.',
         'Open Menu, Settings, Audio. Check the device and outputs described above.',
         'Show the Mixer panel in DJUCED. Move the crossfader on the controller and watch the one on screen follow it.',
         'Turn the speakers on at a low level.',

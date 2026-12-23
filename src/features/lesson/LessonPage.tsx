@@ -19,27 +19,16 @@ export function LessonPage() {
     if (knownLessonId) openLesson(knownLessonId);
   }, [knownLessonId, openLesson]);
 
-  if (!lesson || !module) return <NotFoundPage />;
-  const content = findLessonContent(lesson.id);
+  const content = findLessonContent(lessonId);
+  if (!lesson || !module || !content) return <NotFoundPage />;
   return (
     <>
       <p className={styles.position}>
         <Link to={`/learn/${module.id}`}>{module.title}</Link>
         <span>Lesson {lesson.number}</span>
       </p>
-      {content ? (
-        <>
-          <PageHeader title={lesson.title} intro={content.objective} />
-          <LessonBody key={lesson.id} content={content} />
-        </>
-      ) : (
-        <>
-          <PageHeader title={lesson.title} intro="This lesson has not been written yet." />
-          <Link className={`button ${styles.back ?? ''}`} to="/learn">
-            Back to the learning path
-          </Link>
-        </>
-      )}
+      <PageHeader title={lesson.title} intro={content.objective} />
+      <LessonBody key={lesson.id} content={content} />
     </>
   );
 }

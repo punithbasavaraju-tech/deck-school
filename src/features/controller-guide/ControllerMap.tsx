@@ -8,7 +8,7 @@ interface Props {
 
 /**
  * Shows which section of the controller each control belongs to. It is deliberately not a
- * drawing: exact positions inside a section still need checking against the MK2 itself.
+ * drawing: the list underneath says in words where each control sits in its section.
  */
 export function ControllerMap({ controls }: Props) {
   const marks = new Map(controls.map(({ controlId }, index) => [controlId, index + 1]));
@@ -51,16 +51,20 @@ export function ControllerMap({ controls }: Props) {
         </div>
       </figure>
       <ol className={styles.legend}>
-        {controls.map(({ controlId, note }, index) => (
-          <li key={controlId}>
-            <span className={styles.mark} aria-hidden="true">
-              {index + 1}
-            </span>
-            <span>
-              <strong>{findControl(controlId)?.name}.</strong> {note}
-            </span>
-          </li>
-        ))}
+        {controls.map(({ controlId, note }, index) => {
+          const control = findControl(controlId);
+          return (
+            <li key={controlId}>
+              <span className={styles.mark} aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>
+                <strong>{control?.name}.</strong> {note}
+                <small className={styles.where}>{control?.where}</small>
+              </span>
+            </li>
+          );
+        })}
       </ol>
     </>
   );

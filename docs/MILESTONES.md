@@ -41,7 +41,7 @@ Decisions:
 - **No time estimates yet.** The curriculum document has none, so they arrive with the lesson content.
 - **Sample learners exist only in the review copy** (`tools/preview`). The release build has no sample progress.
 
-## Milestone 3: lesson experience (awaiting approval)
+## Milestone 3, part 1: lesson experience and Module 1 (approved 2026-12-23)
 
 Built: a reusable seven-step lesson page, retryable multiple-choice questions, self-confirmed completion that saves and leads to the next lesson, all six Module 1 lessons, and a searchable glossary. Modules 2 to 12 are listed as "Coming soon", as agreed: Module 1 sets the style first.
 
@@ -50,7 +50,7 @@ Decisions:
 - **Completion depends on the self-check list, not on quiz answers.** Wrong answers can be retried and never block a learner.
 - **Ticks and quiz answers are not saved until a lesson is complete.** Saving partial work belongs to Milestone 6.
 - **Lesson times are estimates** and have not been timed with a learner.
-- **The controller map shows sections, not exact positions.** The official text confirms what each control does and a few positions, but the layout pictures could not be opened from the build environment. Milestone 4 needs them for its diagram.
+- **The controller map shows sections, not exact positions.** Since part 2, the list under the map also says in words where each control sits, read from the manual's layout drawing.
 
 Checked on 2026-12-23 against the official pages listed in `src/content/sources.ts`:
 
@@ -58,4 +58,21 @@ Checked on 2026-12-23 against the official pages listed in `src/content/sources.
 - "DJUCED Free Edition" is now simply called DJUCED (version 6.9). DJUCED PRO is paid. The Preparation Playlist needs PRO, which matters for lesson 2.6.
 - DJUCED needs a free account to download. The Hercules Windows driver does not support ARM processors.
 - The Hercules video page covers importing music, beatmatching, EQ and filters, stems and scratching. Only lesson 1.3 has a matching video in Module 1.
-- The manual gives no position for the USB port, so the lessons do not state one.
+- The USB port is on the back, beside the speaker output (from the layout drawing in the manual PDF).
+
+## Milestone 3, part 2: Modules 2 to 12 (awaiting approval)
+
+Built: the remaining 73 lessons, in the style approved with Module 1, so all 79 lessons are written. Each control in a lesson now also says where it sits on the MK2. "Coming soon" and the "not written yet" page are gone.
+
+Decisions:
+
+- **`defineLesson` shortens lesson files.** It turns a compact draft into the same `LessonContent` shape as Module 1 and works out ids and prerequisites.
+- **Four tracks at most in every lesson**, checked by a test. Module 4 builds the set of four; Module 12 uses the same four.
+- **Manual loops are taught in lesson 10.3**, beside Loop Roll, because the curriculum has no lesson of their own and the Slicer needs an active loop.
+- **Videos filmed on the original Inpulse 300 are labelled as such**, because its buttons differ from the MK2.
+
+Still uncertain, and worded carefully in the lessons:
+
+- No lesson has been tried on a real controller.
+- Official documents disagree on the order of Toneplay pads 5 to 8 (lesson 10.6) and on what DEPTH and BEAT control (lessons 11.2 and 11.3). Learners are told to follow the screen.
+- The DJUCED documents do not spell out how to add single tracks to a playlist (lesson 2.6), or what turning the jog wheel does without SHIFT while a track is paused (lessons 5.3 and 11.5).

@@ -93,3 +93,8 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
   }
 }
+
+.where {
+  display: block;
+  color: var(--color-text-soft);
+}

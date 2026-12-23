@@ -1,0 +1,492 @@
+import { VIDEOS } from '../videos';
+import { defineLesson } from './defineLesson';
+
+export const MODULE_06 = [
+  defineLesson('6.1', {
+    objective: 'Explain the difference between matching speed and lining up beats.',
+    minutes: 8,
+    why: 'Beatmatching is two separate jobs. Knowing which one is wrong tells you which control to use.',
+    explanation: [
+      'Job one is tempo: both tracks must play at the same speed. You do this with the tempo fader.',
+      'Job two is position: the beats must land at the same moment. You do this with the jog wheel.',
+      'Think of two people walking. The same speed keeps them side by side. The same position makes their feet land together.',
+      'Matching the BPM numbers does only job one.',
+    ],
+    terms: ['beatmatching', 'bpm', 'beat'],
+    controls: [
+      ['tempo-fader', 'Job one: speed.'],
+      ['jog-wheel', 'Job two: position.'],
+      ['sync', 'Does the work for you. Leave it off in this module.'],
+    ],
+    djuced: [
+      'The BPM numbers and the two large waveforms',
+      'Equal BPM means equal speed.',
+      'Spikes passing the play head together mean the beats line up.',
+    ],
+    demo: [
+      'Here are two tracks at exactly 124 BPM:',
+      'One starts half a beat late.',
+      'Both numbers say 124, but you hear eight drum hits where there should be four.',
+      'A nudge on the jog wheel closes the gap, and the drums become one.',
+    ],
+    video: VIDEOS.beatmatchingIntro,
+    tracks: 2,
+    setup: 'Load your main practice pair. Keep SYNC off on both decks.',
+    steps: [
+      'Play both tracks at low volume with both channel faders up.',
+      'Compare the BPM numbers. Is the speed the same?',
+      'Listen to the kick drums. Are they together, or doubled?',
+      'Say which job is not done yet: speed, position or both.',
+    ],
+    hear: 'Probably a messy, galloping sound. That is normal. It is the problem you are about to learn to fix.',
+    mistakes: [
+      [
+        'Thinking that equal BPM means matched.',
+        'Equal BPM is only half the work. The beats must also land together.',
+      ],
+      [
+        'Using the jog wheel to fix a wrong speed.',
+        'It will drift apart again. Fix the speed with the tempo fader first.',
+      ],
+    ],
+    quiz: [
+      [
+        'Both tracks are at 124 BPM, but you hear double drum hits. What is wrong?',
+        ['The speed', 'The position', 'The volume'],
+        1,
+        'The speed matches, so the beats need to be moved into line.',
+      ],
+      [
+        'Which control sets the speed?',
+        ['The tempo fader', 'The jog wheel', 'The crossfader'],
+        0,
+        'The tempo fader sets a lasting speed. The jog wheel only nudges.',
+      ],
+    ],
+    done: [
+      'I can explain the two jobs of beatmatching.',
+      'I heard what unmatched drums sound like.',
+    ],
+    sources: ['djuced-mk2', 'djuced-manual', 'djuced-tutorials'],
+  }),
+  defineLesson('6.2', {
+    objective: 'Set one track to the same BPM as the other with the tempo fader.',
+    minutes: 12,
+    why: 'If the speed is right, your tracks stay together. If it is wrong, no nudge will hold them.',
+    explanation: [
+      'Up is slower and down is faster. The middle is the original speed, and a green light shows it.',
+      'Change the speed of the track you are bringing in. The audience is listening to the other one.',
+      'The fader has a range, shown as a percentage. A small range makes fine changes easier. SHIFT with Q changes the range.',
+    ],
+    terms: ['tempo-fader', 'bpm'],
+    controls: [
+      ['tempo-fader', 'Move it slowly, and make very small moves at the end.'],
+      [
+        'tempo-arrows',
+        'One lights up when the speeds differ, and points the way to move the fader.',
+      ],
+      ['beatmatch-guide', 'Turns the arrows on and off.'],
+      ['quantize', 'Hold SHIFT and press Q to change the tempo range.'],
+    ],
+    djuced: [
+      'The BPM number and percentage beside the jog wheel picture',
+      'Watch the number as you move the fader.',
+      'Choose a range of 6% or 8% for this exercise.',
+    ],
+    demo: [
+      'Here is a DJ matching 126 to 124:',
+      'Deck A plays at 124.',
+      'Deck B shows 126, so it must slow down.',
+      'The DJ moves the Deck B fader up a little: 125, then 124.5.',
+      'Tiny moves bring it to 124.0.',
+    ],
+    video: VIDEOS.pitchFader,
+    tracks: 2,
+    setup: 'Load your main practice pair. Turn the BEATMATCH GUIDE on and keep SYNC off.',
+    steps: [
+      'Play Deck A at its original speed.',
+      'Match Deck B to it using the BPM numbers. Get within 0.1.',
+      'Check that both tempo arrows on Deck B are off.',
+      'Return the fader to the middle and do it again, faster.',
+      'Swap: leave Deck B alone and match Deck A to it.',
+    ],
+    hear: 'The second track getting slightly faster or slower, then holding steady.',
+    mistakes: [
+      [
+        'Moving the fader the wrong way.',
+        'Up is slower on this controller. Follow the arrow until it becomes a habit.',
+      ],
+      ['Changing the track the audience hears.', 'Always adjust the incoming track.'],
+      [
+        'The arrows never light up.',
+        'They show on the deck that is not the master. Hold SHIFT and press SYNC on the other deck to make that one the master.',
+      ],
+    ],
+    quiz: [
+      [
+        'Deck B is at 128 and Deck A is at 125. How do you move the Deck B fader?',
+        ['Up, to slow it down', 'Down, to slow it down', 'To the middle'],
+        0,
+        'Deck B is too fast, and up is slower.',
+      ],
+      [
+        'The bottom tempo arrow is lit. What do you do?',
+        ['Move the fader up', 'Turn the jog wheel', 'Move the fader down'],
+        2,
+        'The arrow points the way to move the fader.',
+      ],
+    ],
+    done: ['I matched two BPMs to within 0.1.', 'I know which way is faster without checking.'],
+    sources: ['hercules-manual', 'djuced-mk2', 'djuced-tutorials'],
+  }),
+  defineLesson('6.3', {
+    objective: 'Use the outer ring and the top of the jog wheel for the right jobs.',
+    minutes: 10,
+    why: 'Touching the wrong part stops the track in the middle of a mix.',
+    explanation: [
+      'The outer ring is for nudging. Turn it while the track plays, and the track speeds up or slows down for a moment.',
+      'The top is for holding and scratching while Vinyl mode is on, which is the normal setting. Touching it stops the track, like a hand on a record.',
+      'If Vinyl mode is off, the top only nudges, just like the ring.',
+    ],
+    terms: ['jog-wheel', 'outer-ring', 'platter'],
+    controls: [
+      ['jog-wheel', 'Clockwise speeds up. Counterclockwise slows down.'],
+      [
+        'slip',
+        'Hold SHIFT and press SLIP to switch Vinyl mode. Hold SHIFT to check: SLIP is lit when it is on.',
+      ],
+    ],
+    djuced: [
+      'The large waveform',
+      'Watch it move slightly faster or slower as you nudge the ring.',
+      'Watch it freeze when you touch the top.',
+    ],
+    demo: [
+      'Here is a gentle nudge:',
+      'The DJ places a fingertip on the outer edge.',
+      'The DJ turns it a little clockwise and stops.',
+      'The track moves ahead by a tiny amount, then plays at its set speed again.',
+    ],
+    video: VIDEOS.jogWheels,
+    tracks: 1,
+    setup: 'Load a track with a steady beat on Deck A and play it.',
+    steps: [
+      'Touch the top, then let go. Notice the track stop and carry on.',
+      'Turn the outer ring gently clockwise. Listen for the short speed-up.',
+      'Turn it counterclockwise. Listen for the slow-down.',
+      'Make the smallest nudge that you can still hear.',
+      'Switch Vinyl mode off, touch the top, then switch it back on.',
+    ],
+    hear: 'A slight bend in the music when you use the ring, and a sudden stop when you touch the top.',
+    mistakes: [
+      [
+        'Stopping the track by accident.',
+        'Keep your fingers on the side of the wheel, away from the top.',
+      ],
+      ['Nudging hard and overshooting.', 'Use several small nudges and listen after each one.'],
+    ],
+    quiz: [
+      [
+        'A playing track needs to move ahead slightly. What do you do?',
+        ['Touch the top', 'Turn the ring clockwise', 'Turn the ring counterclockwise'],
+        1,
+        'Clockwise speeds the track up for a moment.',
+      ],
+      [
+        'How can you tell whether Vinyl mode is on?',
+        ['The play button turns red', 'The BPM changes', 'Hold SHIFT and see whether SLIP is lit'],
+        2,
+        'SLIP lights up while you hold SHIFT if Vinyl mode is on.',
+      ],
+    ],
+    done: ['I can nudge a track without stopping it.', 'I know which direction speeds it up.'],
+    sources: ['hercules-manual', 'djuced-mk2', 'djuced-tutorials'],
+  }),
+  defineLesson('6.4', {
+    objective: 'Read the red Beatmatch Guide arrows and follow them.',
+    minutes: 10,
+    why: 'The lights show you what to listen for. They are training wheels, and you will take them off soon.',
+    explanation: [
+      'Each deck has four red arrows. Two beside the tempo fader are about speed. Two under the jog wheel are about position.',
+      'Always fix speed first. When the tempo arrows go out, use the jog wheel arrows.',
+      'Under the jog wheel, the left arrow means turn clockwise to speed up. The right arrow means turn counterclockwise to slow down.',
+      'When all four are off, DJUCED thinks the tracks match.',
+    ],
+    terms: ['beatmatching', 'beatgrid'],
+    controls: [
+      ['beatmatch-guide', 'Turns all the arrows on or off.'],
+      ['tempo-arrows', 'Top arrow: fader up, slower. Bottom arrow: fader down, faster.'],
+      ['beat-align-arrows', 'Left arrow: turn clockwise. Right arrow: turn counterclockwise.'],
+      ['jog-wheel', 'Use the outer ring.'],
+    ],
+    djuced: [
+      'The phase meter in the deck heading',
+      'It shows how far the beats are from the master deck.',
+      'The guide uses the beatgrid, so a wrong grid gives wrong arrows.',
+    ],
+    demo: [
+      'Here is a full match with the lights:',
+      'Deck B shows the top tempo arrow. The fader goes up until it goes out.',
+      'The left arrow under the jog wheel is lit.',
+      'The DJ nudges the ring clockwise until it goes out.',
+      'No arrows are lit. The drums sound like one.',
+    ],
+    video: VIDEOS.jogWheels,
+    tracks: 2,
+    setup: 'Load your main practice pair, with BEATMATCH GUIDE on and SYNC off. Play Deck A.',
+    steps: [
+      'Start Deck B on a downbeat in your headphones.',
+      'Follow the tempo arrows until they go out.',
+      'Follow the arrows under the jog wheel until they go out.',
+      'Listen to both tracks together. Does it sound right as well as look right?',
+      'Move the fader and the wheel away on purpose, then fix them again.',
+    ],
+    hear: 'Two kick drums joining into one solid hit at the moment the last arrow goes out.',
+    mistakes: [
+      [
+        'Using the jog wheel while a tempo arrow is lit.',
+        'Fix the speed first, or the beats will drift apart again.',
+      ],
+      [
+        'The arrows are off but it sounds wrong.',
+        'Check the beatgrid of both tracks. Your ears are right.',
+      ],
+      [
+        'Both decks show no arrows at all.',
+        'Check that BEATMATCH GUIDE is on, and that both tracks are playing.',
+      ],
+    ],
+    quiz: [
+      [
+        'The left arrow under the jog wheel is lit. What do you do?',
+        ['Turn the ring clockwise', 'Turn the ring counterclockwise', 'Move the tempo fader up'],
+        0,
+        'Left means the track is behind, so speed it up.',
+      ],
+      [
+        'Which arrows do you follow first?',
+        ['The jog wheel arrows', 'The tempo arrows', 'It does not matter'],
+        1,
+        'Speed first, then position.',
+      ],
+    ],
+    done: [
+      'I matched two tracks by following the arrows.',
+      'I fixed the match after moving it on purpose.',
+    ],
+    sources: ['hercules-manual', 'djuced-mk2', 'djuced-manual'],
+  }),
+  defineLesson('6.5', {
+    objective: 'Hear when a track is early or late and correct it.',
+    minutes: 15,
+    why: 'This is the listening skill at the heart of DJing.',
+    explanation: [
+      'When beats are nearly together, you hear a quick double hit, like "ba-dum". The wider the gap, the further apart they are.',
+      'Late means the incoming track is behind, so speed it up. Early means it is ahead, so slow it down.',
+      'It is hard at first to tell which. Pick a direction and make a small nudge. If the gap closes, carry on. If it widens, go the other way.',
+    ],
+    terms: ['beat', 'outer-ring', 'beatmatching'],
+    controls: [
+      ['jog-wheel', 'Outer ring, small nudges.'],
+      ['tempo-fader', 'Use it if the beats keep drifting the same way.'],
+      ['deck-headphone-button', 'Listen to the incoming track on its own when you lose it.'],
+    ],
+    djuced: [
+      'The two large waveforms',
+      'Compare where the tall spikes pass the play head.',
+      'Decide by ear first, then look to check.',
+    ],
+    demo: [
+      'Here is a DJ correcting by ear:',
+      'The DJ hears "ba-dum, ba-dum".',
+      'A small clockwise nudge gives "ba---dum". That is worse.',
+      'Two small nudges the other way give one clean "dum".',
+      'After 20 seconds it slips the same way again, so the DJ also makes a tiny tempo change.',
+    ],
+    video: VIDEOS.jogWheels,
+    tracks: 2,
+    setup: 'Match your practice pair with the guide, then switch BEATMATCH GUIDE off.',
+    steps: [
+      'Close your eyes. Nudge Deck B away a little until you hear a double hit.',
+      'Decide: early or late? Nudge it back.',
+      'Do this ten times. Count how often your first guess is right.',
+      'Leave it playing for one minute. If it drifts, adjust the tempo fader slightly and nudge again.',
+    ],
+    hear: 'A double hit closing up until the two kicks sound like one.',
+    mistakes: [
+      ['Nudging without listening in between.', 'Nudge, wait for two beats, listen, then decide.'],
+      [
+        'The tracks keep drifting apart.',
+        'The speed is slightly wrong. Fix it with the tempo fader.',
+      ],
+      [
+        'Matching the kick of one track to the clap of the other.',
+        'Listen for the lowest drum in both tracks.',
+      ],
+    ],
+    quiz: [
+      [
+        'Your nudge made the double hit wider. What next?',
+        ['Nudge the same way again', 'Nudge the other way', 'Press CUE'],
+        1,
+        'You went the wrong way, which tells you the right one.',
+      ],
+      [
+        'The beats line up, then slowly drift apart. What do you adjust?',
+        ['The tempo fader', 'The channel fader', 'The filter'],
+        0,
+        'Drifting means the speeds are not equal.',
+      ],
+    ],
+    done: ['I can close a double hit by ear.', 'My first guess was right at least half the time.'],
+    sources: ['djuced-mk2', 'djuced-tutorials', 'hercules-manual'],
+  }),
+  defineLesson('6.6', {
+    objective: 'Match two tracks by ear, using the screen only to check.',
+    minutes: 15,
+    why: 'Screens and beatgrids can be wrong. Your ears work on any equipment.',
+    explanation: [
+      'You will take away one aid at a time: first the lights, then the waveforms, then the BPM numbers.',
+      'Listen to one thing at a time. Focus on the kick drums and ignore the melodies.',
+      'It helps to hear Deck B in the headphones and Deck A from the speakers. Some DJs wear only one side of their headphones to do this.',
+    ],
+    terms: ['beatmatching', 'pfl'],
+    controls: [
+      ['beatmatch-guide', 'Off.'],
+      ['deck-headphone-button', 'On for the incoming deck.'],
+      ['tempo-fader', 'Set the speed by listening for drift.'],
+      ['jog-wheel', 'Keep the beats together.'],
+    ],
+    djuced: [
+      'Nowhere, for most of this lesson',
+      'Cover the waveforms with paper, or turn the laptop away.',
+      'Look only at the end, to see how close you were.',
+    ],
+    demo: [
+      'Here is matching without looking:',
+      'The DJ starts Deck B on "one".',
+      'It begins to fall behind, so Deck B is too slow. The tempo fader goes down a little.',
+      'A nudge brings the beats together.',
+      'It holds for longer this time. One more tiny change and it stays.',
+    ],
+    tracks: 2,
+    setup: 'Load your practice pair. Move the Deck B tempo fader to a random place.',
+    steps: [
+      'Round 1: lights off, waveforms visible. Match the tracks.',
+      'Round 2: cover the waveforms and use only the BPM numbers.',
+      'Round 3: cover the numbers as well. Use only your ears.',
+      'Uncover the screen and compare. Write down the BPM difference.',
+      'Repeat round 3 three times and see whether the difference shrinks.',
+    ],
+    hear: 'How quickly the beats slip. Slow slipping means the speeds are close.',
+    mistakes: [
+      [
+        'Getting stuck and frustrated.',
+        'Stop after 15 minutes. Short daily practice works better than one long session.',
+      ],
+      [
+        'The headphones are too loud to hear the speakers.',
+        'Lower them until you can hear both clearly.',
+      ],
+    ],
+    quiz: [
+      [
+        'Without looking, you hear Deck B keep falling behind. What does it need?',
+        ['To go slower', 'More bass', 'To go faster'],
+        2,
+        'Falling behind means it is too slow. Move the fader down.',
+      ],
+      [
+        'The beats slip apart very slowly. What does that tell you?',
+        ['The speeds are close', 'The speeds are far apart', 'The volume is wrong'],
+        0,
+        'The slower the drift, the smaller the difference.',
+      ],
+    ],
+    done: [
+      'I matched two tracks with the screen covered.',
+      'They stayed together for at least 30 seconds.',
+    ],
+    sources: ['hercules-manual', 'djuced-mk2', 'djuced-tutorials'],
+  }),
+  defineLesson('6.7', {
+    objective: 'Beatmatch a new track from start to finish without Sync.',
+    minutes: 20,
+    why: 'This is the skill you will use in every mix from now on.',
+    explanation: [
+      'You now have every piece: prepare, match the speed, start on the "one", nudge, and listen for drift.',
+      'Sync is a tool and not a cheat. Many DJs use it. But if you can match by hand, you can fix a mix when Sync gets it wrong.',
+      'Aim for steady progress. Holding a match for one minute is a real achievement.',
+    ],
+    terms: ['beatmatching', 'sync', 'downbeat'],
+    controls: [
+      ['sync', 'Off on both decks. When it is on, you cannot change the speed by hand.'],
+      ['cue', 'Start from your cue point.'],
+      ['tempo-fader', 'Speed first.'],
+      ['jog-wheel', 'Then position.'],
+      ['channel-fader', 'Bring the track in only when it is steady.'],
+    ],
+    djuced: [
+      'Both decks',
+      'Check that the SYNC button is off on both.',
+      'Use the waveforms only to check yourself at the end.',
+    ],
+    demo: [
+      'Here is the whole routine:',
+      'Prepare Deck B in the headphones, waiting on its cue point.',
+      'Set its speed close to Deck A.',
+      'Count along with Deck A and press play on "one".',
+      'Nudge until the kicks join.',
+      'Watch for drift, and correct the speed.',
+      'Raise the Deck B channel fader.',
+    ],
+    video: VIDEOS.manualBeatmatching,
+    tracks: 4,
+    setup: 'Use all four practice tracks, two at a time. Keep SYNC off.',
+    steps: [
+      'Match your main pair and hold it for one minute.',
+      'Swap roles: play the second track and match the first to it.',
+      'Try a different pair.',
+      'Each time, note how long the match held and what went wrong.',
+      'Do this for 15 minutes a day for a week, then compare your notes.',
+    ],
+    hear: 'Two tracks sounding like one record, with a single solid kick drum.',
+    mistakes: [
+      [
+        'Raising the fader before the match is steady.',
+        'Wait until it has held for at least eight bars in your headphones.',
+      ],
+      [
+        'The kicks match but it still sounds wrong.',
+        'You may be a beat out. Start again and press play on the "one".',
+      ],
+    ],
+    quiz: [
+      [
+        'What is the right order?',
+        [
+          'Nudge, then set the speed, then press play',
+          'Set the speed, start on "one", then nudge',
+          'Raise the fader, then match',
+        ],
+        1,
+        'Speed, start, nudge, then bring it in.',
+      ],
+      [
+        'Why keep Sync off here?',
+        [
+          'To train your ears and hands',
+          'Because it damages files',
+          'Because DJUCED does not have it',
+        ],
+        0,
+        'Sync is useful, but the manual skill lets you fix problems.',
+      ],
+    ],
+    done: [
+      'I beatmatched two tracks without Sync and held them for one minute.',
+      'I did it with a second pair as well.',
+    ],
+    sources: ['djuced-mk2', 'hercules-manual', 'djuced-manual', 'djuced-tutorials'],
+  }),
+];

@@ -103,10 +103,4 @@ describe('lesson page', () => {
     expect(main().getByRole('heading', { name: 'Lesson complete' })).toBeInTheDocument();
     expect(main().getAllByRole('radio').length).toBeGreaterThan(0);
   });
-
-  it('says so when a lesson is not written yet', () => {
-    renderLesson('lesson-2-1');
-    expect(main().getByText('This lesson has not been written yet.')).toBeInTheDocument();
-    expect(main().queryByRole('button', { name: 'Mark lesson complete' })).not.toBeInTheDocument();
-  });
 });

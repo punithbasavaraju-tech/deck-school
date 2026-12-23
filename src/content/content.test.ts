@@ -3,15 +3,15 @@ import { MAX_PRACTICE_TRACKS } from '../config/product';
 import { CONTROLS, findControl } from './controls';
 import { findTerm, GLOSSARY } from './glossary';
 import { LESSON_CONTENT } from './lessons';
-import { findLesson, MODULES } from './modules';
+import { findLesson, LESSONS } from './modules';
 import { SOURCES } from './sources';
 
 const unique = (ids: readonly string[]) => new Set(ids).size === ids.length;
 
 describe('lesson content', () => {
-  it('covers every lesson in Module 1, once each and in order', () => {
+  it('covers every lesson in the course, once each and in order', () => {
     const written = LESSON_CONTENT.map((content) => content.lessonId);
-    expect(written).toEqual(MODULES[0]?.lessons.map((lesson) => lesson.id));
+    expect(written).toEqual(LESSONS.map((lesson) => lesson.id));
   });
 
   it.each(LESSON_CONTENT.map((content) => [content.lessonId, content] as const))(
