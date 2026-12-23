@@ -149,7 +149,7 @@ Decisions:
 - **When the browser cannot save**, the change still works until the page closes, and the page says so.
 - **`fake-indexeddb`** is a new test-only dependency.
 
-## Milestone 6: practice sessions and progress (awaiting approval)
+## Milestone 6: practice sessions and progress (approved 2026-12-23)
 
 - **Twelve practice sessions**, one per module, from 5 to 25 minutes. Each has pictured steps, timers and a list of results to tick. Two-deck sessions let the learner pick two tracks from the library.
 - **Three new kinds of question**: tap the control on the drawing, put steps in order, and "what would you do?". Every lesson has one, 79 in all.
